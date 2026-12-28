@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="326" height="56" viewBox="0 0 326 56" role="img" aria-labelledby="brand">
+  <title id="brand">Nest Studio CAD</title>
+  <style>
+    .brand { fill: #17365e }
+    .tag { fill: #21569c }
+    @media (prefers-color-scheme: dark) {
+      .brand { fill: #e7f1ff }
+      .tag { fill: #97c8ff }
+    }
+  </style>
+  <rect x="1" y="2" width="52" height="52" rx="10" fill="#23579c"/>
+  <path fill="#fff" d="M10 44V12h7.8L36 32.4V12h8v32h-7.8L18 23.6V44Z"/>
+  <path fill="#6fe4d5" d="M22 12h10v11ZM32 44H22V33Z"/>
+  <g font-family="Segoe UI, Arial, Helvetica, sans-serif" font-weight="700">
+    <text class="brand" x="66" y="40" font-size="34" letter-spacing="-.9">Nest Studio</text>
+    <rect x="255" y="13" width="68" height="31" rx="5" class="tag" fill-opacity=".11"/>
+    <text class="tag" x="289" y="36" text-anchor="middle" font-size="21" letter-spacing="1.2">CAD</text>
+  </g>
+</svg>

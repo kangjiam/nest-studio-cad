@@ -1,58 +1,113 @@
-# Nest Studio CAD · 一维下料、二维排样与三维装载
+<p>
+  <img src="docs/images/nest-studio.svg" width="287" align="middle" alt="Nest Studio CAD">&emsp;
+  <a href="https://github.com/kangjiam/nest-studio-cad/actions/workflows/pages.yml"><img src="https://github.com/kangjiam/nest-studio-cad/actions/workflows/pages.yml/badge.svg?branch=main" align="middle" alt="构建测试与 Pages 发布状态"></a>
+  <a href="https://github.com/kangjiam/nest-studio-cad/releases/tag/v1.0.0"><img src="docs/images/release.svg" align="middle" alt="发行版 v1.0.0"></a>
+</p>
 
-**[打开在线工作台](https://kangjiam.github.io/nest-studio-cad/)**　·　**[一键下载 Windows 本机版](https://kangjiam.github.io/nest-studio-cad/Nest-Studio-CAD.exe)**　·　[使用说明](使用说明.md)　·　[计算方法与验证](docs/计算方法与验证.md)　·　[组件与许可](https://kangjiam.github.io/nest-studio-cad/legal/index.html)
+## 一维下料 · 二维排样 · 三维装载
 
-Nest Studio CAD 是面向型材切割、板材与面料裁剪、包装装箱的中文工作台。输入一批零件或货物，就能查看每根原料怎么切、整批图形要用多长的材料，或每件货物该放进哪一箱。图纸和计算任务都在当前设备处理。
+**Nest Studio CAD** 在浏览器里计算材料切法、零件排布和货物装箱。输入清单后，可以逐根查看切割位置，比较同一批零件要用多长的板材，也可以按顺序回放每件货物如何装入箱中。图纸和计算任务都在当前设备处理。
 
-| 一维下料 | 二维排样 | 三维装载 |
+> [!TIP]
+> **[打开在线工作台](https://kangjiam.github.io/nest-studio-cad/)**　·　**[一键下载 Windows 免安装版](https://kangjiam.github.io/nest-studio-cad/Nest-Studio-CAD.exe)**　·　[下载示例包](https://github.com/kangjiam/nest-studio-cad/releases/download/v1.0.0/Nest-Studio-CAD-Examples.zip)
+>
+> 第一次使用可以直接打开[风机叶片示例](https://kangjiam.github.io/nest-studio-cad/?example=blades)，点 **一键对比**，看六种算法怎样排放同一批 56 件零件。点 **应用** 就能继续编辑选中的方案。
+
+[使用说明](使用说明.md)　·　[示例与实测结果](docs/examples/README.md)　·　[计算方法](docs/计算方法与验证.md)　·　[版本发布](https://github.com/kangjiam/nest-studio-cad/releases)　·　[组件与许可](https://kangjiam.github.io/nest-studio-cad/legal/index.html)
+
+## 运行演示
+
+[![Nest Studio CAD 运行实录。二维六算法对比并应用方案，切换到一维查看切割明细，再到三维逐件装箱和比较方案](docs/images/demo.gif)](https://kangjiam.github.io/nest-studio-cad/?example=blades)
+
+点击动图可打开同一份示例。动图经过加速，橙色边框标出点击位置。也可以单独查看[二维排样对比](docs/images/compare-sheet.png)、[一维下料图](docs/images/linear.png)和[三维装载对比](docs/images/comparison.png)。
+
+## 从一份清单到一套方案
+
+| [一维下料](使用说明.md#一维下料) | [二维排样](使用说明.md#二维排样) | [三维装载](使用说明.md#三维装载) |
 | :--- | :--- | :--- |
-| [![铝型材下料图](docs/images/linear.png)](docs/images/linear.png) | [![风机叶片排样图](docs/images/sheet.png)](docs/images/sheet.png) | [![设备配件装载图](docs/images/loading.png)](docs/images/loading.png) |
-| 输入原料长度、库存、锯缝和头尾预留，查看逐根切割位置、刀数和余料。 | 导入 SVG、ASCII DXF 或实例 JSON，也可以手绘异形轮廓和内孔。按幅宽、间距和允许转角安排零件。 | 设置容器内尺寸、箱数和载重。可绘制异形货物，指定方向和优先级，拖放、吸附、锁定后重新装载。 |
+| [![铝型材切割图](docs/images/linear.png)](docs/images/linear.png) | [![风机叶片排样工作台](docs/images/sheet.png)](docs/images/sheet.png) | [![设备配件装载图](docs/images/loading.png)](docs/images/loading.png) |
+| **24 件型材要几根原料？** 输入库存、锯缝和两端预留，查看每根的切割顺序、刀数和余料。 | **56 件叶片能放进 2 米长的板吗？** 导入或手绘轮廓，设置幅宽、间距和允许转角，比较用料长度。 | **55 件配件能装进一箱吗？** 输入箱体内尺寸和载重，设置货物朝向、堆叠及优先级，逐步查看装载顺序。 |
+| [5 根原料 · 利用率 95.47%](docs/examples/README.md#一维下料) | [用料 1,985.78 mm · 利用率 85.79%](docs/examples/README.md#二维排样) | [1 箱 · 597 kg · 利用率 82.29%](docs/examples/README.md#三维装载) |
 
-## 第一次使用
+一维按成品净长计算利用率，二维按零件净面积计算，三维按实际装入的体积计算。上表链接中有对应的输入、输出和复算步骤。
 
-打开[风机叶片示例](https://kangjiam.github.io/nest-studio-cad/?example=blades)，右侧清单中有 5 种、共 56 件零件。保留 1,000 mm 幅宽和 3 mm 间距，点 **一键对比**。点击任一结果图可以放大，点 **应用** 把合格方案放回工作台。要带走本轮所有对比结果，请先点 **导出对比 ZIP**。
+## 实际排样结果
 
-切换左上角的 **一维下料** 或 **三维装载** 可以试用另外两份示例。三个工作台分别保存自己的清单和参数。每个页面底部均有对应的使用指南。
+下图由工作台使用 Sparrow 排出，每组限时 10 秒。点击图形可以放大，查看零件在凹口和边缘处的排列。要复算，请在 **二维排样 → 文件 → 打开示例** 中选择同名数据集。[查看输入、尺寸及利用率](docs/examples/README.md#更多轮廓)
 
-## 计算与方案对比
+<p align="center">
+  <a href="docs/examples/layouts/trousers.svg"><img src="docs/examples/layouts/trousers.svg" width="88%" alt="trousers · 64 件 · 89.73%"></a>
+</p>
+<p align="center">
+  <a href="docs/examples/layouts/albano.svg"><img src="docs/examples/layouts/albano.svg" width="51%" alt="albano · 24 件 · 87.04%"></a>
+  <a href="docs/examples/layouts/shirts.svg"><img src="docs/examples/layouts/shirts.svg" width="39%" alt="shirts · 99 件 · 87.02%"></a>
+</p>
+<p align="center">
+  <a href="docs/examples/layouts/marques.svg"><img src="docs/examples/layouts/marques.svg" width="26%" alt="marques · 24 件 · 87.60%"></a>
+  <a href="docs/examples/layouts/swim.svg"><img src="docs/examples/layouts/swim.svg" width="35%" alt="swim · 48 件 · 74.08%"></a>
+  <a href="docs/examples/layouts/gardeyn1.svg"><img src="docs/examples/layouts/gardeyn1.svg" width="29%" alt="gardeyn1 · 50 件 · 87.05%"></a>
+</p>
 
-- **一维下料** 支持多种库存长度和可用根数。程序先尽量完成订单，再按“用料总长最短”或“用料根数最少”选择组合。可逐根查看余料，判断能否留作下批使用。
-- **二维排样** 可单独运行 Sparrow、SVGnest、PackingSolver、deepnest-next、libnest2d 或 2D-Irregular-Packing-Algorithm。对比时六种算法使用相同零件、参数和时限，按合格方案的用料长度排序。
-- **三维装载** 可同时比较 Nest Studio、PackingSolver Box、PackingSolver BoxStacks、LAFF、EB-AFIT 和 BRKGA。对比页显示件数、体积利用率、用箱数和用时。可采用最佳方案，也可检查剩余空间、诊断未装原因，再做局部或全局重排。
+## 运行方式
 
-| 二维排样对比 | 三维装载对比 |
-| :--- | :--- |
-| [![同一批风机叶片的六种排法](docs/images/compare-sheet.png)](docs/images/compare-sheet.png) | [![同一批设备配件的六种装法](docs/images/comparison.png)](docs/images/comparison.png) |
-
-两种对比均采用全屏两行三列布局。**时限是每种算法最多可用的搜索时间**。算法可能提前完成，也可能继续计算但尚未找到更好的合格方案。截图记录一次示例运行，设备、约束和搜索过程都会影响结果。
-
-## 下载到本机
-
-**Windows 10 / 11 x64** 用户点击 [下载 Nest-Studio-CAD.exe](https://kangjiam.github.io/nest-studio-cad/Nest-Studio-CAD.exe) 或在线工作台右上角的“下载本机版”。文件约 20 MB，双击即可运行，无需解压或安装 Python、Node.js、Git。
-
-浏览器自动打开 [本机工作台](http://127.0.0.1:5178/)。计算引擎、示例和报表组件都包含在程序中，断网也可以使用。使用期间可将控制窗口最小化。关闭标签页后点“打开工作台”可重新进入。退出前先保存项目，再点“退出本机版”。
-
-程序未做数字签名。请从本项目下载，可核对 [SHA-256 校验值](https://kangjiam.github.io/nest-studio-cad/Nest-Studio-CAD.exe.sha256)。在线版发布成功后，下载链接会提供相应版本。已下载的文件不会自行更新，升级时先退出旧版，再下载新文件。
-
-**macOS、Linux 或使用 Python 的 Windows 用户** 可[下载完整仓库 ZIP](https://github.com/kangjiam/nest-studio-cad/archive/refs/heads/main.zip)，解压后使用 Python 3.9 或更新版本启动。具体命令见[本机启动与构建说明](docs/计算方法与验证.md#本机启动)。
-
-## 保存与输出
-
-| 需要做什么 | 建议操作 |
+| 方式 | 使用方法 |
 | --- | --- |
-| 下次继续修改，或在在线版与本机版间迁移 | 一维和三维保存项目 JSON，二维导出项目 ZIP。换电脑后从对应模式打开 |
-| 核对生产和装箱明细 | 一维、三维导出 CSV，二维可下载 SVG、PDF、DXF 或 DWG 图纸 |
-| 打印或交付整份报表 | 打开[打印预览](docs/images/report.png)，可导出 PDF、Excel、Word、PNG、DXF 或 DWG。CAD 支持 2004、2007、2010、2013、2018 版本 |
+| [浏览器在线使用](https://kangjiam.github.io/nest-studio-cad/) | 打开网页，在左上角切换模式。建议使用支持 WebAssembly 和 Web Worker 的桌面浏览器。 |
+| [Windows 10 / 11 x64 免安装版](https://kangjiam.github.io/nest-studio-cad/Nest-Studio-CAD.exe) | 下载约 20 MB 的 `Nest-Studio-CAD.exe`，双击后自动打开[本机工作台](http://127.0.0.1:5178/)。引擎、报表和示例都在文件内，可离线使用。 |
+| [下载完整仓库 ZIP](https://github.com/kangjiam/nest-studio-cad/archive/refs/heads/main.zip) | 适用于 Windows、macOS 和 Linux，需 Python 3.9 或更新版本。解压后在含 `server.py` 的目录执行下方命令。 |
 
-浏览器自动保存的数据与网址和浏览器配置关联。在线版和本机版各自保存，GitHub 发布更新不会同步个人订单或图纸。
+```sh
+python3 server.py --open
+```
+
+Windows 上运行 ZIP 版可双击 `启动 Nest Studio.vbs` 或 `local.cmd`。默认地址为 [127.0.0.1:5177](http://127.0.0.1:5177/)。详见[启动、停止和更换端口](docs/计算方法与验证.md#本机启动)。
+
+Windows 免安装版无需 Python。程序未做数字签名，请核对[当前下载的 SHA-256](https://kangjiam.github.io/nest-studio-cad/Nest-Studio-CAD.exe.sha256)。要保留特定版本，请从 [Releases](https://github.com/kangjiam/nest-studio-cad/releases) 下载同一版本的程序和校验文件。更新前先保存项目并退出本机版。
+
+## 计算与实时预览
+
+**一维下料** 支持多种原料长度和库存数量。先尽量完成订单，再按“用料总长最短”或“用料根数最少”选择切割组合。[试算两件横杆如何只切一刀](使用说明.md#试算一次末刀)
+
+**二维排样** 和 **三维装载** 都可以在全屏两行三列的对比页同时运行六种算法。点击任一结果可以放大查看。
+
+| [二维排样 · 比较用料长度](docs/images/compare-sheet.png) | [三维装载 · 比较件数和用箱数](docs/images/comparison.png) |
+| :--- | :--- |
+| [![二维六种算法的排放结果](docs/images/compare-sheet.png)](docs/images/compare-sheet.png) | [![三维六种算法的装箱结果](docs/images/comparison.png)](docs/images/comparison.png) |
+| Sparrow、SVGnest、PackingSolver、deepnest-next、libnest2d、2D-Irregular-Packing-Algorithm | Nest Studio、PackingSolver Box、PackingSolver BoxStacks、LAFF、EB-AFIT、BRKGA |
+| 对同一批零件比较材料利用率和用料长度。想保留全部结果，请先 **导出对比 ZIP**，再 **应用** 合格方案。 | 观察装入件数、体积利用率、用箱数和用时。可 **采用最佳方案**，查看未装原因和剩余空间，再拖动、吸附、锁定或局部重排。 |
+
+**时限是每种算法可用的搜索时间上限。** 算法可能提前结束，也可能仍在计算但暂时没有找到更好的合格方案。运行记录只反映当次输入和设备条件。[查看指标公式、排序规则与算法差异](docs/计算方法与验证.md#如何选择计算方法)
+
+## 输入与输出
+
+| 模式 | 输入 | 可带走的结果 |
+| --- | --- | --- |
+| 一维下料 | 手动录入、粘贴表格、CSV、TSV、TXT | 下料单 JSON、切割清单 CSV、用料汇总 |
+| 二维排样 | SVG、ASCII DXF、实例 JSON、手绘外轮廓和内孔 | 项目 ZIP、对比 ZIP、SVG、PDF、DXF、DWG |
+| 三维装载 | 手动录入、粘贴表格、CSV、TSV、TXT、手绘底面并拉伸 | 装载单 JSON、按箱和位置列出的装载清单 CSV |
+
+三个模式均提供[打印预览](docs/images/report.png)，可导出 PDF、Excel、Word、PNG、DXF 和 DWG。CAD 支持选择 2004、2007、2010、2013、2018 格式。[报表与图纸说明](使用说明.md#报表与图纸)
+
+浏览器按访问地址分别保存数据。在线版、Windows 版和 ZIP 版之间迁移订单时，请先[导出项目再打开](使用说明.md#保存和迁移)。网页更新不会自动替换已经下载到本机的程序。
 
 ## 适用范围
 
-二维使用固定幅宽的矩形材料，保留孔位，暂不在孔内排件。三维支持长方体和无孔轮廓拉伸体。同一装载单使用同规格容器。部分算法使用外包轮廓或外接框，结果不保证全局最优。加工前复核比例、间距、割缝与刀路，装运前复核承压、重心、固定和搬运条件。
+二维使用固定幅宽的矩形材料，保留孔位，暂不在孔内排件。三维支持长方体和无孔轮廓拉伸体，同一单使用同规格容器。部分算法以外包轮廓或外接框搜索，结果不保证全局最优。加工前请复核比例、间距、割缝和刀路，装箱前请复核承压、重心、固定和搬运条件。
 
-## 构建与来源
+## 构建、测试与反馈
 
-本仓库发布可直接运行的浏览器版本、单文件启动器源码、构建脚本和测试。GitHub Actions 校验资源清单，生成 Windows 程序，通过浏览器测试后发布到 GitHub Pages。可查看[最近一次构建](https://github.com/kangjiam/nest-studio-cad/actions/workflows/pages.yml)、[资源清单](release-manifest.json)和[验证方法](docs/计算方法与验证.md)。
+本仓库提供已构建的浏览器工作台、[Windows 启动器源码](windows/)、[本机服务](server.py)、[构建与测试脚本](scripts/)及[资源校验清单](release-manifest.json)。在干净的检出目录中准备好[构建环境](docs/计算方法与验证.md#从干净的检出目录验证构建)后，可用以下命令复核发布流程。
 
-二维编辑器基于 Jeroen Gardeyn 的 [Sparrow Studio](https://github.com/JeroenGar/sparrow-studio) 开发。部署方式参考 [Cutting Lab](https://github.com/accopo/cutting-lab)，浏览器中的 [PackingSolver](https://github.com/fontanf/packingsolver) 使用该项目提供的构建。组件来源、许可和可替换模块源码见[第三方说明](https://kangjiam.github.io/nest-studio-cad/legal/index.html)，公开样例来源见[数据声明](static/examples/NOTICE.txt)。
+```sh
+python3 scripts/build_site.py
+npm ci --ignore-scripts --no-audit --no-fund
+npm test
+```
+
+[GitHub Actions](https://github.com/kangjiam/nest-studio-cad/actions/workflows/pages.yml) 核对网页资源、构建 Windows 程序并运行浏览器测试，检查通过后发布到 Pages。遇到问题先看[常见问题](使用说明.md#遇到问题时)，也可[提交问题](https://github.com/kangjiam/nest-studio-cad/issues)。请说明模式、输入条件、浏览器和复现步骤，公开附件前请移除客户及订单信息。
+
+## 相关项目与许可
+
+- 二维编辑器基于 Jeroen Gardeyn 的 [Sparrow Studio](https://github.com/JeroenGar/sparrow-studio) 开发。排样引擎和公开算例来自 [Sparrow](https://github.com/JeroenGar/sparrow)，可查阅[数据来源与许可](static/examples/NOTICE.txt)。
+- 部署方式参考 [Cutting Lab](https://github.com/accopo/cutting-lab)。浏览器版 [PackingSolver](https://github.com/fontanf/packingsolver) 使用该项目提供的构建。
+- 各组件的作者、许可文本和可替换模块源码见[第三方说明](https://kangjiam.github.io/nest-studio-cad/legal/index.html)。

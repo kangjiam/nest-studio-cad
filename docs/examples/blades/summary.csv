@@ -1,0 +1,7 @@
+﻿Engine,Status,Limit (s),Elapsed (s),Utilization (%),Length (mm),Rank,Seed,Copies,Material width (mm),Clearance (mm),Net area (mm²),Best found (s),Solver revision,Project file,SVG file,Notes
+Sparrow,limit,10,10.000000,85.789787,1985.776489,1,42,56,1000,3,1703593.415993,9.874245,7f0e10f946f70a86138d3938548a13ee46464f39,sparrow.sparrow-project.json,sparrow.svg,
+SVGnest,limit,10,10.000000,66.564593,2559.308700,4,42,56,1000,3,1703593.415993,6.176520,78325976180cc6f28afb46501495064e2ba312ba+svgnest,svgnest.sparrow-project.json,svgnest.svg,
+PackingSolver,limit,10,10.000000,75.765375,2248.511825,2,42,56,1000,3,1703593.415993,3.367100,75f47bc7b762ed12e0dfea6beaa6ac5e1139df0a+packingsolver,packingsolver.sparrow-project.json,packingsolver.svg,
+deepnest-next,limit,10,10.000000,65.526227,2599.864950,5,42,56,1000,3,1703593.415993,5.844780,33f890f9096698e64a67ce3e56d615113afdb5b6+deepnest-next,deepnest-next.sparrow-project.json,deepnest-next.svg,
+libnest2d,complete,10,4.316770,61.165461,2785.221270,6,42,56,1000,3,1703593.415993,4.315525,f14261e0f9d4cfb36c07dc71b4bce4ce3f026596+libnest2d,libnest2d.sparrow-project.json,libnest2d.svg,
+2D-Irregular-Packing-Algorithm,limit,10,10.000000,69.336304,2457.000600,3,42,56,1000,3,1703593.415993,7.332835,8e5aa65efd0aa0f2677f0d675f4b16f3eb9e101c+irregular,irregular.sparrow-project.json,irregular.svg,
