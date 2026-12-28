@@ -80,7 +80,7 @@ def identity(port):
 
 def state_path(port):
     base = Path(os.environ.get("LOCALAPPDATA") or (Path.home() / ".cache"))
-    return base / "NestStudioCAD" / ("listener-" + identity(port) + ".json")
+    return base / "NestStudioCAD-Local" / ("listener-" + identity(port) + ".json")
 
 
 def address(port):
@@ -286,6 +286,13 @@ def main():
     if not existing:
         # Fail visibly if the archive is incomplete before detaching the worker.
         load_release()
+        # Check writability before going into the background so a permissions
+        # error is visible to the user who started this copy.
+        directory = state_path(port).parent
+        directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+        probe = directory / ("check-" + secrets.token_hex(16) + ".tmp")
+        probe.touch(mode=0o600, exist_ok=False)
+        probe.unlink()
         flags = ({"creationflags": subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP}
                  if os.name == "nt" else {"start_new_session": True})
         child = subprocess.Popen([sys.executable, "-I", "-B", str(ROOT / "server.py"), "--port", str(port)],
