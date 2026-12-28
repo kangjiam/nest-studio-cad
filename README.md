@@ -1,10 +1,36 @@
 # Nest Studio CAD
 
-## [点击打开 Nest Studio 在线工作台](https://kangjiam.github.io/nest-studio-cad/)
+**[在线使用](https://kangjiam.github.io/nest-studio-cad/)**　·　**[下载本机版 ZIP](https://github.com/kangjiam/nest-studio-cad/archive/refs/heads/main.zip)**　·　[直接体验风机叶片排样](https://kangjiam.github.io/nest-studio-cad/?example=blades)
 
-一维下料、二维不规则排样和三维装载都可以直接在浏览器里运行。无需安装桌面程序，也无需登录 GitHub。
+用同一个 CAD 工作台完成一维下料、二维不规则排样和三维装载。在线版点开即用，无需登录 GitHub。本机版把网页和计算引擎都保存在自己的电脑上，准备好 Python 后即可离线使用。
 
-初次体验可以保留自带的零件，点击「开始排样」或「一键对比」。如果想先查看已排好的图纸，可以[直接打开风机叶片示例](https://kangjiam.github.io/nest-studio-cad/?example=blades)。
+## 从 GitHub 下载后在本机启动
+
+### Windows
+
+1. 下载上方 ZIP，右键选择“全部解压”，打开解压后的 `nest-studio-cad-main` 文件夹。请保留 `static` 文件夹和 `release-manifest.json`。
+2. 电脑需要 [Python 3](https://www.python.org/downloads/windows/)（3.9 或更高版本，推荐 3.12 或更新版本）。已安装就可以直接使用，无需安装第三方 Python 包、Node.js 或 Git。
+3. 双击 **启动 Nest Studio.vbs**。浏览器会打开 [本机工作台](http://127.0.0.1:5177/)。如果系统没有启用 VBScript，可双击 **local.cmd**，也可以在此目录的终端运行 `python server.py --open`。
+4. 使用结束后，先导出需要保留的项目，再双击 **停止 Nest Studio.vbs**。如果使用命令行前台启动，可在原窗口按 Ctrl+C 停止。
+
+### macOS 和 Linux
+
+在解压目录打开终端，运行以下命令，保持终端打开。按 Ctrl+C 可停止。
+
+```sh
+python3 server.py --open
+```
+
+### 本机使用提示
+
+- 服务只监听本机的 `127.0.0.1`，只提供通过校验的网页和资源。浏览器直接在当前设备上计算。关闭标签页会结束该页的计算，本机网页服务可以继续运行。
+- 浏览器没有自动打开时，请访问 <http://127.0.0.1:5177/>。如果端口被其他程序占用，可执行 `python server.py --port 5180 --open`。检查或停止默认服务可用 `python server.py --status` 和 `python server.py --stop`。自定义端口时，给这些命令加上对应的 `--port` 参数。
+- 在线版和本机版使用不同的网页地址，浏览器自动保存的内容各自独立。换电脑、换端口或在两个版本间迁移时，请先从“文件”菜单导出项目，再在目标版本中打开。
+- 要更新本机版，先保存项目并停止旧服务，再下载最新 ZIP，解压到新文件夹后启动。下载版不会向 GitHub 推送任何内容。
+
+## 工作台功能
+
+初次使用可保留自带零件，点击“开始排样”或“一键对比”。
 
 | 工作模式 | 可以做什么 |
 | --- | --- |
@@ -16,16 +42,16 @@
 
 ### 运行与保存
 
-- 推荐使用新版桌面 Chrome 或 Edge，在独立标签页直接打开网页。首次访问可能自动刷新一次，以便启用计算线程。引擎和 DWG 转换模块按需下载。
+- 推荐使用新版桌面 Chrome 或 Edge，在独立标签页直接打开网页。在线版首次访问可能自动刷新一次以启用计算线程，并按需下载计算引擎和 DWG 模块。本机版从解压目录读取这些组件。
 - 工作台在当前设备处理图纸和计算任务。浏览器自动保存与设备、浏览器配置和网址绑定。换设备或清除站点数据前，请在「文件」菜单导出项目备份。
-- 如果提示共享内存不可用，请确认浏览器允许本站运行 Service Worker，直接打开上方 HTTPS 网址并刷新。请勿直接双击 HTML 文件。
+- 如果提示共享内存不可用，在线版请确认浏览器允许本站运行 Service Worker，本机版请通过启动器打开。请勿双击 HTML 文件。
 - 结果受形状、旋转约束、算法和设备性能影响。部分算法使用保守外包，方案不保证全局最优。实际生产或装运前请复核尺寸、加工工艺与现场装载条件。
 
 ### 发布与检查
 
 本仓库提供可直接部署的浏览器发行版。`static/` 只包含公共网页、示例、计算引擎与许可文件。`release-manifest.json` 记录各文件大小和 SHA-256，`scripts/build_site.py` 核对清单、资源链接和 WebAssembly 文件后组装 `dist/`。
 
-[Pages 工作流](.github/workflows/pages.yml) 在 `main` 更新或手动运行时启动。它用独立的 Chrome 会话检查三个模式和两组六算法对比，检查通过后将 `dist/` 发布到 GitHub Pages。可在 [Actions](https://github.com/kangjiam/nest-studio-cad/actions/workflows/pages.yml) 查看结果。部署所用的 Node.js 和 Python 仅用于检查，访问者无需安装。
+[Pages 工作流](.github/workflows/pages.yml) 在 `main` 更新或手动运行时启动。它用独立的 Chrome 会话检查三个模式和两组六算法对比，检查通过后将 `dist/` 发布到 GitHub Pages。可在 [Actions](https://github.com/kangjiam/nest-studio-cad/actions/workflows/pages.yml) 查看结果。在线访问者无需安装开发工具。本机启动脚本保留在仓库根目录，不会发布到 Pages。
 
 若要在其他仓库部署，请将 Pages 的发布来源设置为 GitHub Actions，保留完整的静态目录、文件清单及工作流，修改首页指向的地址。可参考 [GitHub Pages 官方文档](https://docs.github.com/zh/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)。
 
