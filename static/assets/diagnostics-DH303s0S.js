@@ -1,4 +1,4 @@
-import{l as d}from"./app-DgzJoym1.js";const f=`use jagua_rs::Instant;
+import{l as d}from"./app-CVrF4rV6.js";const f=`use jagua_rs::Instant;
 use jagua_rs::io::import::Importer;
 use jagua_rs::probs::spp::entities::{SPInstance, SPSolution};
 use jagua_rs::probs::spp::io::{export, ext_repr::ExtSPInstance, import_instance};
