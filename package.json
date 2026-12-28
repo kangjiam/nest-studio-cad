@@ -1,7 +1,7 @@
 {
   "name": "nest-studio-pages",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "test": "node scripts/check-browser.mjs"

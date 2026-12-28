@@ -1,4 +1,4 @@
-"""Nest Studio CAD offline launcher. Uses only the Python standard library."""
+"""Nest Studio CAD loopback server. Native jobs are opt-in and isolated from the static site."""
 from __future__ import annotations
 
 import argparse
@@ -18,6 +18,7 @@ from urllib.parse import unquote, urlsplit
 import webbrowser
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
 STATIC = ROOT / "static"
 MANIFEST = ROOT / "release-manifest.json"
 PORT = 5177
@@ -87,6 +88,63 @@ def address(port):
     return f"http://{HOST}:{port}/"
 
 
+
+def handle_jobs(web):
+    from urllib.parse import parse_qs
+    server = web.server
+    if server.pool is None:
+        return web.reply(404)
+    if (not web.local_host() or web.headers.get_all("X-Nest-Session") != [server.session]
+            or web.headers.get("Sec-Fetch-Site", "same-origin") != "same-origin"
+            or ("Origin" in web.headers and web.headers.get_all("Origin") != ["http://" + server.local_host])):
+        return web.reply(403)
+    from native.jobs import MAX_INPUT, JobError, encode
+    try:
+        url = urlsplit(web.path)
+        parts = url.path.split("/")[3:]
+        if url.scheme or url.netloc or url.fragment:
+            return web.reply(400)
+        if web.command == "GET":
+            query = parse_qs(url.query, max_num_fields=4)
+            if not parts:
+                return web.reply(200, encode(server.pool.list()), TYPES[".json"])
+            if len(parts) == 1:
+                body = server.pool.detail(parts[0], query.get("rev", [""])[0], query.get("full") == ["1"])
+                return web.reply(204) if body is None else web.reply(200, body, TYPES[".json"])
+        if web.command == "POST":
+            if (web.headers.get_content_type() != "application/json" or "Transfer-Encoding" in web.headers
+                    or len(web.headers.get_all("Content-Length", [])) != 1):
+                return web.reply(400)
+            size = int(web.headers["Content-Length"])
+            if not 0 < size <= MAX_INPUT:
+                raise JobError("单个任务的数据不能超过 12 MB。", 413)
+            body = web.rfile.read(size)
+            if len(body) != size:
+                return web.reply(400)
+            req = json.loads(body.decode("utf-8"))
+            if not parts:
+                return web.reply(201, encode(server.pool.submit(req)), TYPES[".json"])
+            if len(parts) == 2:
+                server.pool.act(*parts)
+                return web.reply(204)
+        return web.reply(404)
+    except JobError as e:
+        return web.reply(e.status, encode({"error": str(e)}), TYPES[".json"])
+    except (TypeError, ValueError, KeyError, OverflowError, RecursionError):
+        return web.reply(400, encode({"error": "任务参数无效。"}), TYPES[".json"])
+    except OSError:
+        return web.reply(500, encode({"error": "无法读写本机任务，请检查目录权限与磁盘空间。"}), TYPES[".json"])
+
+
+def check_native():
+    from importlib.util import find_spec
+    for module in ("quickjs", "py_mini_racer", "spyrrow", "pynest2d", "packingsolver", "pyclipper"):
+        if find_spec(module) is None:
+            raise LocalError("本机计算环境未就绪。请双击启动脚本，或运行 local.cmd setup。")
+    if not (ROOT / "native" / "shared.js").is_file():
+        raise LocalError("缺少本机计算模块，请完整解压源码 ZIP。")
+
+
 class Web(BaseHTTPRequestHandler):
     server_version = "NestStudio"
     sys_version = ""
@@ -129,6 +187,8 @@ class Web(BaseHTTPRequestHandler):
             path = unquote(url.path, errors="strict")
         except ValueError:
             return self.reply(400)
+        if path == "/_nest/jobs" or path.startswith("/_nest/jobs/"):
+            return handle_jobs(self)
         if path == HEALTH:
             return self.reply(200, self.server.health, TYPES[".json"])
         if path.endswith("/"):
@@ -141,6 +201,8 @@ class Web(BaseHTTPRequestHandler):
     do_HEAD = do_GET
 
     def do_POST(self):
+        if self.path == "/_nest/jobs" or self.path.startswith("/_nest/jobs/"):
+            return handle_jobs(self)
         # Browsers cannot stop the service. Only the launcher with the matching
         # per-run key, held in a private file outside the served tree, may do so.
         if (not self.local_host() or self.path != "/_nest/stop" or "Origin" in self.headers
@@ -227,20 +289,28 @@ def open_browser(port):
         print("请在浏览器打开 " + url)
 
 
-def serve(port, launch):
+def serve(port, launch, native):
     assets = load_release()
     path = state_path(port)
     path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     with LocalServer((HOST, port), Web) as server:
         key = secrets.token_hex(32)
         instance = secrets.token_hex(16)
+        server.pool = None
+        if native:
+            from native.jobs import Pool
+            server.pool = Pool()
+            server.session = secrets.token_hex(24)
+            mime, index = assets["/index.html"]
+            marker = ('<meta name="nest-native" content="' + server.session + '">').encode()
+            assets["/index.html"] = (mime, index.replace(b"</head>", marker + b"</head>", 1))
         server.assets = assets
         server.timeout = 0.25
         server.stopping = False
         server.key = key.encode("ascii")
         server.local_host = f"{HOST}:{port}"
         server.health = json.dumps({"app": NAME, "folder": identity(port), "id": instance,
-                                    "release": checksum(assets["/build-manifest.json"][1])}).encode()
+                                    "native": native, "release": checksum(assets["/build-manifest.json"][1])}).encode()
         temp = path.with_suffix("." + instance + ".tmp")
         with os.fdopen(os.open(temp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w", encoding="utf-8") as f:
             json.dump({"id": instance, "key": key}, f)
@@ -254,6 +324,8 @@ def serve(port, launch):
         except KeyboardInterrupt:
             pass
         finally:
+            if server.pool is not None:
+                server.pool.close()
             try:
                 if json.loads(path.read_bytes()).get("id") == instance:
                     path.unlink()
@@ -265,6 +337,9 @@ def main():
     parser = argparse.ArgumentParser(description="Nest Studio CAD 本机版")
     parser.add_argument("--port", type=int, default=PORT)
     parser.add_argument("--open", action="store_true", help="启动后在系统浏览器打开")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--native", action="store_true", help="运行本机原生计算服务与任务记录")
+    mode.add_argument("--browser", action="store_true", help="仅运行浏览器计算版，无原生依赖")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--start", action="store_true", help="在后台启动本机服务")
     group.add_argument("--status", action="store_true", help="检查当前目录的本机服务")
@@ -278,10 +353,14 @@ def main():
         return 0
     existing = health(port)
     if args.status:
-        print(("运行中  " if existing else "未启动  ") + address(port))
+        print((("本机后台运行中  " if existing.get("native") else "浏览器版运行中  ") if existing else "未启动  ") + address(port))
         return 0 if existing else 3
+    if args.native:
+        check_native()
+    if existing and ((args.native and not existing.get("native")) or (args.browser and existing.get("native"))):
+        raise LocalError("该端口已有另一种计算模式在运行，请停止后再切换。")
     if not existing and not args.start:
-        serve(port, args.open)
+        serve(port, args.open, args.native)
         return 0
     if not existing:
         # Fail visibly if the archive is incomplete before detaching the worker.
@@ -295,7 +374,8 @@ def main():
         probe.unlink()
         flags = ({"creationflags": subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP}
                  if os.name == "nt" else {"start_new_session": True})
-        child = subprocess.Popen([sys.executable, "-I", "-B", str(ROOT / "server.py"), "--port", str(port)],
+        child = subprocess.Popen([sys.executable, "-I", "-B", "-X", "utf8", str(ROOT / "server.py"),
+                                  "--native" if args.native else "--browser", "--port", str(port)],
                                  cwd=ROOT, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                                  stderr=subprocess.DEVNULL, **flags)
         until = time.monotonic() + 20
@@ -305,7 +385,7 @@ def main():
             if existing or child.poll() is not None:
                 break
         if not existing:
-            raise LocalError("启动失败。请在项目目录运行 python server.py 查看提示。")
+            raise LocalError("启动失败。请确认目录可写，并检查其他端口是否已启动同目录服务。")
     if existing.get("release") != checksum(MANIFEST.read_bytes()):
         raise LocalError("当前服务仍使用旧文件。请先停止本机版再重新启动。")
     print(NAME + "  " + address(port))

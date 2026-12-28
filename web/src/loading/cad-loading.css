@@ -1,0 +1,150 @@
+/* The native compact workspace and the report printed from it share no desktop rules. */
+.loading.cad-page .cad-body.load-results{flex-direction:row;height:auto}
+.loading .load-hidden-title{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.loading.cad-page .cad-pair label em{position:absolute;right:6px;color:var(--muted);font-size:11px;font-style:normal;pointer-events:none}
+.loading.cad-page .cad-pair input[type=number]{padding-right:25px;appearance:textfield;font-size:inherit}
+.loading.cad-page .cad-pair input::-webkit-inner-spin-button,.loading.cad-page .cad-pair input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.loading.cad-page .load-bin-fields input[type=number]{width:clamp(70px,5vw,99px)}
+.loading.cad-page .load-params .cad-pair :is(input,select):not([type=checkbox]){width:clamp(130px,8.5vw,158px);font-size:inherit}
+.loading.cad-page .load-start{font-weight:600;color:var(--accent)}
+.loading.cad-page .cad-title button{background:none;padding:0 1px;border:1px solid transparent;min-height:22px}
+.loading.cad-page .load-quick,.loading.cad-page .load-filter,.loading.cad-page .load-foot{display:flex;flex:none;align-items:center;border-bottom:1px solid var(--border);gap:3px;padding:3px 8px;background:var(--page)}
+.loading.cad-page .load-quick button,.loading.cad-page .lc-files summary,.loading.cad-page .load-filter button{padding:2px;min-height:23px;border-radius:1px;min-width:22px;border:1px solid transparent;background:none;color:var(--ink)}
+.loading.cad-page .load-quick button:hover:enabled,.loading.cad-page .lc-files summary:hover,.loading.cad-page .load-filter button:hover:enabled,.loading.cad-page .cad-title button:hover{border-color:var(--hover-border);background:var(--hover)}
+.loading .load-quick .lc-files{margin:0}
+.loading .load-quick>button:last-child{margin-left:auto}
+.loading .load-quick .lc-files>div{left:0;right:auto;min-width:156px;border-radius:2px}
+.loading .load-quick .lc-files>div button{padding:5px 9px}
+.loading .load-quick .lc-files small{display:block;padding:6px;font-size:11px}
+.loading.cad-page .load-tree{flex:1 0 105px;overflow:auto;scrollbar-width:thin;padding:7px 4px}
+.loading .load-tree button{width:100%;justify-content:flex-start;padding:3px 6px 3px 18px;position:relative;gap:6px;font-size:clamp(12px,.73vw,13px);border:1px solid transparent;background:none;border-radius:0;min-height:28px}
+.loading .load-tree button:hover,.loading .load-tree button.chosen{background:var(--selected);border-color:var(--hover-border)}
+.loading .load-tree button.root{font-weight:600}
+.loading .load-tree button[aria-expanded]::before{content:"";position:absolute;left:5px;top:10px;width:0;height:0;border:4px solid transparent;border-top-color:var(--muted)}
+.loading .load-tree button[aria-expanded=false]::before{transform:translate(2px,-2px) rotate(-90deg)}
+.loading .load-tree div{border-left:1px dotted var(--cad-edge);margin-left:10px;padding-left:6px}
+.loading .load-tree button:not([aria-expanded])::before{position:absolute;left:-7px;top:50%;content:"";width:19px;border-bottom:1px dotted var(--cad-edge)}
+.loading .cad-left>.cad-title:not(:first-child){margin-top:auto;border-top:1px solid var(--cad-edge)}
+.loading.cad-page .cad-props h3 button{width:100%;font:inherit;justify-content:flex-start;min-height:20px;padding:0;border:0;background:transparent;color:inherit}
+.loading.cad-page .cad-props h3 button::before{content:'−';background:var(--panel);color:var(--accent);line-height:10px;font-size:12px;width:10px;border:1px solid var(--cad-edge);text-align:center}
+.loading.cad-page .cad-props h3 button[aria-expanded=false]::before{content:'+'}
+.loading.cad-page .cad-tabs small{margin:auto 9px auto auto;white-space:nowrap;color:var(--muted)}
+.loading.cad-page .cad-tabs button{padding-inline:clamp(8px,.97vw,22px);background:none;min-height:29px;border:0;border-right:1px solid var(--cad-edge)}
+.loading.cad-page .cad-tabs button.active{background:var(--panel);color:var(--accent)}
+.loading.cad-page .cad-tabs button:hover:enabled{background:var(--hover)}
+.loading.cad-page .cad-right.load-fold{width:32px;overflow:hidden}
+.loading.cad-page .load-fold .cad-title{flex-direction:column-reverse;padding:5px;gap:7px;writing-mode:vertical-lr}
+.loading.cad-page .load-filter{gap:8px;padding:6px 9px}
+.loading .load-filter :is(select,input){flex:1;min-width:0;background:var(--panel);font-size:13px;border:1px solid var(--cad-edge);border-radius:1px}
+.loading.cad-page .load-columns,.loading.cad-page .load-row{display:grid;grid-template-columns:clamp(42px,3.2vw,65px) minmax(0,1fr) clamp(64px,4vw,73px);align-items:center;text-align:center;gap:0}
+.loading .load-columns{background:linear-gradient(var(--panel),var(--cad-soft));border-bottom:1px solid var(--cad-edge);color:var(--muted);font-size:12px}
+.loading .load-columns span{padding:5px 0}
+.loading .load-columns span:nth-child(2){border-inline:1px solid var(--border)}
+.loading.cad-page .load-item{border:0;border-bottom:1px solid var(--border);border-radius:0;margin:0;background:var(--panel)}
+.loading.cad-page .load-row{padding:0;min-height:clamp(52px,6.7vh,70px);width:100%;border:0;border-radius:0;background:none;font-size:clamp(12px,.73vw,13px);outline-offset:-2px}
+.loading.cad-page .load-item.done{background:var(--cad-green);border-color:var(--cad-line)}
+.loading.cad-page .load-item.done:nth-child(even){background:var(--cad-green2)}
+.loading.cad-page .load-item.partial{background:light-dark(#fff1d9,#4f372b)}
+.loading.cad-page .load-row:hover,.loading.cad-page .load-row[aria-expanded=true]{background:var(--selected);box-shadow:inset 0 0 0 1px var(--hover-border)}
+.loading.cad-page .load-row>svg{max-width:82%;margin:auto}
+.loading.cad-page .load-row span:nth-child(2){min-width:0;display:block;padding-left:2px;text-align:left;overflow:hidden;text-overflow:ellipsis}
+.loading.cad-page .load-row strong{font-weight:600}
+.loading.cad-page .load-row b{font-weight:400;margin-right:7px}
+.loading.cad-page .load-row small{display:block;font-size:clamp(10px,.67vw,12px);margin-top:3px;color:var(--ink);white-space:normal;letter-spacing:-.2px}
+.loading.cad-page .load-row span:last-child{white-space:normal;overflow-wrap:anywhere}
+.loading.cad-page .load-fields-box{padding-bottom:7px;background:var(--panel)}
+.loading.cad-page .load-edit{padding:1px 7px 7px}
+.loading.cad-page .load-edit .load-fields{gap:4px}
+.loading.cad-page .load-edit label{min-width:0;color:var(--ink);font-size:11px}
+.loading.cad-page .load-edit :is(input[type=number],input:not([type]),select){font-size:12px;border-radius:2px;min-height:28px;padding:3px}
+.loading.cad-page .load-fields-box>button{margin-inline:auto;color:var(--error);font-size:12px;padding:2px 8px}
+.loading.cad-page .lc-editor>.muted{padding:16px 12px}
+.loading.cad-page .load-foot{padding:6px 7px;border-top:1px solid var(--cad-edge);border-bottom:none;justify-content:space-between;font-size:clamp(11px,.7vw,12px);flex-wrap:wrap}
+.loading.cad-page .load-foot span:first-child:before{content:'';display:inline-block;width:9px;height:9px;margin-right:5px;background:var(--cad-green);border:1px solid var(--cad-line)}
+.loading .load-content{flex:1;min-height:0;display:flex;flex-direction:column}
+.loading .load-camera,.loading .load-camera label,.loading .load-camera div{display:flex;align-items:center}
+.loading .load-camera{padding:12px 15px 0;gap:5px;flex:none}
+.loading .load-camera button,.loading .load-camera label{border:1px solid var(--cad-edge);background:linear-gradient(var(--panel),var(--page));font-size:13px;min-height:28px;border-radius:1px}
+.loading .load-camera label{gap:0;padding:0 4px 0 7px;flex-wrap:nowrap}
+.loading .load-camera select{font-size:13px;border:0;background:none;width:auto;min-width:80px;padding-block:1px}
+.loading .load-camera option{background:var(--panel)}
+.loading .load-camera div{margin-left:8px}
+.loading .load-camera div button{min-width:49px;margin-right:-1px}
+.loading .load-camera button[aria-pressed=true],.loading .load-options button[aria-pressed=true],.loading .cad-status [aria-pressed=true]{background:var(--selected);color:var(--accent);font-weight:600;border-color:var(--hover-border)}
+.loading.cad-page .load-stage{background:var(--panel)}
+.loading.cad-page .load-inspect{border-radius:2px;box-shadow:0 2px 8px #27384e22}
+.loading.cad-page .load-play{width:min(690px,94%);margin:4px auto 16px;padding:6px 12px;gap:6px;border:1px solid var(--cad-edge);border-radius:2px;background:linear-gradient(var(--panel),var(--cad-soft));color:var(--ink);font-size:13px}
+.loading.cad-page .load-play button{min-height:25px;min-width:29px;border:1px solid var(--cad-edge);border-radius:2px;background:linear-gradient(var(--panel),var(--cad-soft));padding:2px 5px;color:var(--accent)}
+.loading.cad-page .load-play button:hover:enabled{border-color:var(--hover-border);background:var(--hover)}
+.loading.cad-page .load-play button:first-child{order:3;color:light-dark(#3d9426,#90c966)}
+.loading.cad-page .load-play>span{order:1;padding-right:12px;margin-right:4px;border-right:1px solid var(--cad-edge)}
+.loading.cad-page .load-play button:nth-child(3){order:2}
+.loading.cad-page .load-play>:nth-child(n+4){order:4}
+.loading.cad-page .load-play button:nth-child(5){order:3}
+.loading.cad-page .load-play button:last-child{font-size:13px;padding-inline:9px}
+.loading.cad-page .load-play b{font-weight:400;text-align:center;border-right:1px solid var(--cad-edge);min-width:78px;padding-right:8px}
+.loading.cad-page .load-play input[type=range]{margin:0 10px;min-height:22px;height:22px;padding:0;appearance:none;border:0;background:none}
+.loading.cad-page .load-play input::-webkit-slider-runnable-track{height:4px;background:#4178ad}
+.loading.cad-page .load-play input::-webkit-slider-thumb{appearance:none;width:9px;height:16px;background:linear-gradient(90deg,#99c4e9,#366fa9);border:1px solid #265787;border-radius:1px;margin-top:-6px}
+.loading.cad-page .load-note,.loading.cad-page .cad-center>.lc-shortage{padding:5px 10px;font-size:12px;max-height:64px;overflow:auto;flex:none;background:var(--cad-soft)}
+.loading.cad-page .lc-error,.loading.cad-page .cad-center>.lc-shortage{color:var(--error);background:var(--error-bg)}
+.loading.cad-page .load-details,.loading.cad-page .load-manifest{padding:15px}
+.loading.cad-page .lc-table{font-size:13px}
+.loading.cad-page .lc-scroll{margin-block:10px}
+.loading.cad-page .lc-summary{border:0}
+.loading.cad-page .load-manifest .lc-link{font-size:inherit}
+.loading.cad-page .load-manifest .muted{margin-top:5px}
+.loading.cad-page .load-options{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.loading.cad-page .load-options button,.loading.cad-page .modal-actions button{min-height:32px;padding:6px 12px}
+.loading.cad-page .cad-status .load-position{margin-left:auto;font-size:12px}
+.loading.cad-page .load-zoom,.loading.cad-page .load-toggles{display:flex;align-items:center;gap:2px;padding-inline:6px}
+.loading.cad-page .load-zoom{border-left:1px solid var(--cad-edge)}
+.loading.cad-page .cad-status button{padding:1px 4px;border:1px solid transparent;background:none;min-height:22px}
+.loading.cad-page .cad-status button:hover:enabled{background:var(--hover);border-color:var(--hover-border)}
+.loading.cad-page .load-track{position:relative;width:clamp(55px,5.7vw,104px);height:23px;padding:0;touch-action:none}
+.loading .load-track::before{content:"";position:absolute;inset:50% 0 auto;height:2px;background:var(--cad-edge)}
+.loading .load-track i{position:absolute;height:13px;width:7px;transform:translate(-50%,0);background:var(--accent);border-radius:1px}
+@media (max-width:1490px){
+ .loading.cad-page .load-item-tools .cad-commands{display:grid;grid-template-columns:repeat(2,auto);gap:1px}
+ .loading.cad-page .load-item-tools button.cad-btn{flex-direction:row;justify-content:flex-start;gap:4px;min-height:23px;padding:1px 2px}
+ .loading.cad-page .load-item-tools .cad-btn:not(.cad-small) .cad-icon{width:18px}
+ .loading.cad-page .cad-tabs small{display:none}
+ .loading.cad-page .load-quick{gap:1px;padding-inline:4px}
+ .loading.cad-page .cad-status>span{padding-inline:8px}
+ .loading.cad-page .load-position{display:none}
+ .loading.cad-page .load-toggles{margin-left:auto}
+}
+@media (max-width:1280px){
+ .loading.cad-page .cad-status>span{font-size:11px;padding-inline:6px}
+ .loading.cad-page .load-camera{padding-top:7px}
+ .loading.cad-page .load-play{margin-bottom:9px;gap:3px;padding-inline:6px}
+ .loading.cad-page .load-play span{padding-right:6px}
+ .loading.cad-page .load-play input[type=range]{margin:0 4px}
+}
+@media(max-width:1350px) {
+ .loading.cad-page .cad-group{padding-inline:3px}
+ .loading.cad-page .cad-commands{gap:1px}
+ .loading.cad-page .cad-pair label{font-size:12px;gap:3px}
+ .loading.cad-page .cad-group button.cad-btn{font-size:12px;padding-inline:2px}
+ .loading.cad-page .load-params .cad-pair :is(input,select):not([type=checkbox]){width:123px}
+}
+@media(max-width:1279px) {
+ .loading.cad-page .cad-group:is(:first-child,:nth-child(4),:last-child) .cad-commands{flex-direction:column;height:auto;gap:0}
+ .loading.cad-page .cad-group:is(:first-child,:nth-child(4),:last-child) .cad-btn{flex-direction:row;justify-content:flex-start;min-height:20px;gap:4px;padding-block:0}
+ .loading.cad-page .cad-group:is(:first-child,:nth-child(4),:last-child) .cad-btn .cad-icon{width:18px}
+}
+@media(max-width:1090px) {
+ .loading.cad-page .load-item-tools button.cad-btn .cad-icon{display:none}
+ .loading.cad-page .cad-group{padding-inline:1px}
+ .loading.cad-page .cad-group .cad-btn .cad-arrow{display:none}
+ .loading.cad-page .cad-group:nth-child(5) .cad-btn .cad-icon{display:none}
+ .loading.cad-page .cad-group:nth-child(5) .cad-commands{display:grid;grid-template-columns:auto auto}
+ .loading.cad-page .cad-group:nth-child(5) .cad-commands .cad-btn{min-height:24px}
+ .loading.cad-page .cad-group:nth-child(5) .cad-pair{grid-column:1/-1;flex-direction:row}
+}
+@media print{
+ .app .loading.cad-page:not([hidden]){display:block;overflow:visible;height:auto}
+ .loading.cad-page .cad-ribbon,.loading.cad-page .cad-body,.loading.cad-page .cad-status,.loading.cad-page .modal{display:none}
+ .loading.cad-page .load-cad-print{display:block;overflow:visible}
+}
+

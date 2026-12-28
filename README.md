@@ -1,15 +1,17 @@
 <p>
   <img src="docs/images/nest-studio.svg" width="287" align="middle" alt="Nest Studio CAD">&emsp;
   <a href="https://github.com/kangjiam/nest-studio-cad/actions/workflows/pages.yml"><img src="https://github.com/kangjiam/nest-studio-cad/actions/workflows/pages.yml/badge.svg?branch=main" align="middle" alt="构建测试与 Pages 发布状态"></a>
-  <a href="https://github.com/kangjiam/nest-studio-cad/releases/tag/v1.0.0"><img src="docs/images/release.svg" align="middle" alt="发行版 v1.0.0"></a>
+  <a href="https://github.com/kangjiam/nest-studio-cad/releases/tag/v2.0.0"><img src="docs/images/release.svg" align="middle" alt="发行版 v2.0.0"></a>
 </p>
 
 ## 一维下料 · 二维排样 · 三维装载
 
-**Nest Studio CAD** 在浏览器里计算材料切法、零件排布和货物装箱。输入清单后，可以逐根查看切割位置，比较同一批零件要用多长的板材，也可以按顺序回放每件货物如何装入箱中。图纸和计算任务都在当前设备处理。
+**Nest Studio CAD** 提供在线工作台和可在本机后台计算的源码版。输入清单后，可以逐根查看切割位置，比较同一批零件要用多长的板材，也可以按顺序回放每件货物如何装入箱中。图纸和计算任务都在当前设备处理。
 
 > [!TIP]
-> **[打开在线工作台](https://kangjiam.github.io/nest-studio-cad/)**　·　**[一键下载 Windows 免安装版](https://kangjiam.github.io/nest-studio-cad/Nest-Studio-CAD.exe)**　·　[下载示例包](https://github.com/kangjiam/nest-studio-cad/releases/download/v1.0.0/Nest-Studio-CAD-Examples.zip)
+> **[打开在线工作台](https://kangjiam.github.io/nest-studio-cad/)**　·　**[一键下载源码 ZIP](https://github.com/kangjiam/nest-studio-cad/archive/refs/heads/main.zip)**　·　[下载示例包](https://github.com/kangjiam/nest-studio-cad/releases/download/v1.0.0/Nest-Studio-CAD-Examples.zip)
+>
+> **Windows 本机使用**　完整解压，双击 **启动 Nest Studio.vbs**。首次联网自动配置 Python 和依赖，再次启动可离线使用。[详细步骤](#windows-本机启动)
 >
 > 第一次使用可以直接打开[风机叶片示例](https://kangjiam.github.io/nest-studio-cad/?example=blades)，点 **一键对比**，看六种算法怎样排放同一批 56 件零件。点 **应用** 就能继续编辑选中的方案。
 
@@ -50,19 +52,26 @@
 
 ## 运行方式
 
-| 方式 | 使用方法 |
-| --- | --- |
-| [浏览器在线使用](https://kangjiam.github.io/nest-studio-cad/) | 打开网页，在左上角切换模式。建议使用支持 WebAssembly 和 Web Worker 的桌面浏览器。 |
-| [Windows 10 / 11 x64 免安装版](https://kangjiam.github.io/nest-studio-cad/Nest-Studio-CAD.exe) | 下载约 20 MB 的 `Nest-Studio-CAD.exe`，双击后自动打开[本机工作台](http://127.0.0.1:5178/)。引擎、报表和示例都在文件内，可离线使用。 |
-| [下载完整仓库 ZIP](https://github.com/kangjiam/nest-studio-cad/archive/refs/heads/main.zip) | 适用于 Windows、macOS 和 Linux，需 Python 3.9 或更新版本。解压后在含 `server.py` 的目录执行下方命令。 |
+| 使用场景 | 启动方法 | 计算与保存 |
+| --- | --- | --- |
+| 想先试一份订单 | [在线打开 Nest Studio CAD](https://kangjiam.github.io/nest-studio-cad/) | 浏览器使用 Web Worker 和 WebAssembly 计算，关闭标签页会结束运算。 |
+| Windows 10 / 11 x64，需要关掉网页后继续计算 | [一键下载源码 ZIP](https://github.com/kangjiam/nest-studio-cad/archive/refs/heads/main.zip)，完整解压，双击 `启动 Nest Studio.vbs` | Python 在本机启动后台进程。点右上角的 **本机任务** 查看进度、取回方案或保存项目。 |
+| macOS、Linux 或只想使用浏览器引擎 | 解压同一份 ZIP，在项目目录运行 `python3 server.py --browser --open` | 使用本地网页和浏览器计算，需要 Python 3.9 或更高版本。 |
 
-```sh
-python3 server.py --open
-```
+### Windows 本机启动
 
-Windows 上运行 ZIP 版可双击 `启动 Nest Studio.vbs` 或 `local.cmd`。默认地址为 [127.0.0.1:5177](http://127.0.0.1:5177/)。详见[启动、停止和更换端口](docs/计算方法与验证.md#本机启动)。
+1. 下载后选择 **全部解压**，进入含有 `server.py` 的文件夹。请放在有写权限的本地目录。
+2. 双击 **启动 Nest Studio.vbs**。如果 Windows 无法打开 VBS，双击 **local.cmd**。首次需联网，脚本优先使用 64 位 Python 3.13 或 3.12，没有合适版本时自动下载独立 Python，并在项目的 `.runtime` 目录配置和校验依赖。无需手动安装 Python、Node.js 或编译器。
+3. 浏览器会打开 [本机工作台](http://127.0.0.1:5177/)。以后在原目录双击同一入口即可离线运行。关闭网页后，已提交的本机任务继续计算。双击 **停止 Nest Studio.vbs** 可停止本目录的服务和未结束的计算。
 
-Windows 免安装版无需 Python。程序未做数字签名，请核对[当前下载的 SHA-256](https://kangjiam.github.io/nest-studio-cad/Nest-Studio-CAD.exe.sha256)。要保留特定版本，请从 [Releases](https://github.com/kangjiam/nest-studio-cad/releases) 下载同一版本的程序和校验文件。更新前先保存项目并退出本机版。
+更新时先保存重要方案，再把新版解压到新目录。旧目录中的任务记录不会自动迁移。[查看端口、依赖与备份说明](docs/计算方法与验证.md#本机启动)
+
+<details>
+<summary>查看本机任务界面</summary>
+
+![从本机任务查看三维六算法装载结果、保存项目和恢复方案](docs/images/local-jobs.png)
+
+</details>
 
 ## 计算与实时预览
 
@@ -88,7 +97,7 @@ Windows 免安装版无需 Python。程序未做数字签名，请核对[当前�
 
 三个模式均提供[打印预览](docs/images/report.png)，可导出 PDF、Excel、Word、PNG、DXF 和 DWG。CAD 支持选择 2004、2007、2010、2013、2018 格式。[报表与图纸说明](使用说明.md#报表与图纸)
 
-浏览器按访问地址分别保存数据。在线版、Windows 版和 ZIP 版之间迁移订单时，请先[导出项目再打开](使用说明.md#保存和迁移)。网页更新不会自动替换已经下载到本机的程序。
+浏览器按访问地址分别保存数据。在线版和本机版之间迁移订单时，请先[导出项目再打开](使用说明.md#保存和迁移)。网页更新不会自动替换已经下载到本机的程序。
 
 ## 适用范围
 
@@ -96,7 +105,7 @@ Windows 免安装版无需 Python。程序未做数字签名，请核对[当前�
 
 ## 构建、测试与反馈
 
-本仓库提供已构建的浏览器工作台、[Windows 启动器源码](windows/)、[本机服务](server.py)、[构建与测试脚本](scripts/)及[资源校验清单](release-manifest.json)。在干净的检出目录中准备好[构建环境](docs/计算方法与验证.md#从干净的检出目录验证构建)后，可用以下命令复核发布流程。
+本仓库提供[编辑器源码](web/)、[本机求解与任务管理](native/)、[Python 本机服务](server.py)、[构建与测试脚本](scripts/)、[运行资源](static/)和[资源清单](release-manifest.json)。在干净的检出目录中准备好[构建环境](docs/计算方法与验证.md#从干净的检出目录验证构建)后，可用以下命令复核发布流程。
 
 ```sh
 python3 scripts/build_site.py
@@ -104,10 +113,10 @@ npm ci --ignore-scripts --no-audit --no-fund
 npm test
 ```
 
-[GitHub Actions](https://github.com/kangjiam/nest-studio-cad/actions/workflows/pages.yml) 核对网页资源、构建 Windows 程序并运行浏览器测试，检查通过后发布到 Pages。遇到问题先看[常见问题](使用说明.md#遇到问题时)，也可[提交问题](https://github.com/kangjiam/nest-studio-cad/issues)。请说明模式、输入条件、浏览器和复现步骤，公开附件前请移除客户及订单信息。
+[GitHub Actions](https://github.com/kangjiam/nest-studio-cad/actions/workflows/pages.yml) 核对网页资源并运行浏览器测试，检查通过后发布到 Pages。遇到问题先看[常见问题](使用说明.md#遇到问题时)，也可[提交问题](https://github.com/kangjiam/nest-studio-cad/issues)。请说明模式、输入条件、浏览器和复现步骤，公开附件前请移除客户及订单信息。
 
 ## 相关项目与许可
 
 - 二维编辑器基于 Jeroen Gardeyn 的 [Sparrow Studio](https://github.com/JeroenGar/sparrow-studio) 开发。排样引擎和公开算例来自 [Sparrow](https://github.com/JeroenGar/sparrow)，可查阅[数据来源与许可](static/examples/NOTICE.txt)。
 - 部署方式参考 [Cutting Lab](https://github.com/accopo/cutting-lab)。浏览器版 [PackingSolver](https://github.com/fontanf/packingsolver) 使用该项目提供的构建。
-- 各组件的作者、许可文本和可替换模块源码见[第三方说明](https://kangjiam.github.io/nest-studio-cad/legal/index.html)。
+- 各组件的作者、许可文本和可替换模块源码见[第三方说明](THIRD_PARTY_NOTICES.md)。

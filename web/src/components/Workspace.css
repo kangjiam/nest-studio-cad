@@ -1,0 +1,55 @@
+.cad-snapping{position:relative;font-size:12px;background:var(--panel);border:1px solid var(--border);border-radius:8px}
+.cad-snapping summary{cursor:pointer;padding:9px;min-height:36px;list-style:none}
+.cad-snapping>div{position:absolute;top:calc(100% + 8px);left:0;width:190px;padding:12px;display:grid;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:8px;box-shadow:0 4px 16px #0002;z-index:3}
+.cad-snapping small{color:var(--muted)}
+@media(max-width:699px){.cad-snapping summary{min-height:44px;padding:13px 8px}}
+
+.canvas-wrap>.workspace-svg{top:0;height:calc(100% - 24px)}
+.coordinate-rulers{position:absolute;left:0;top:0;width:100%;height:calc(100% - 24px);pointer-events:none;overflow:hidden}
+.coordinate-rulers rect{fill:var(--panel)}
+.coordinate-rulers path{stroke:var(--muted);stroke-width:1}
+.coordinate-rulers text{fill:var(--muted);font:9px ui-monospace,monospace}
+.coordinate-grid path{stroke:var(--muted);stroke-width:1}
+.coordinate-grid .minor{opacity:.075}.coordinate-grid .major{opacity:.16}.coordinate-grid .origin{opacity:.32}
+.canvas-wrap>.canvas-tools{top:30px;right:12px;filter:drop-shadow(0 2px 5px #0002)}
+
+.material-width-band rect{fill:#f87171;opacity:.08}.material-width-band path{stroke:#f87171;stroke-width:2;fill:none}
+.material-width-outside{fill:var(--page);opacity:.55}
+
+/* Desktop drawing area. The ribbon supplies the view controls in this mode. */
+.canvas-wrap.cad-canvas{
+  --cad-paper:light-dark(#fff,#121d2b);
+  --cad-stock:light-dark(#587db7,#294366);
+  --cad-sheet-edge:light-dark(#154377,#71a9df);
+  --cad-piece:light-dark(#1d4e9a,#164e91);
+  --cad-cut:light-dark(#73c99d,#80ddbd);
+  --cad-outline:light-dark(#1b5f86,#8bd3ec);
+  --cad-active:light-dark(#fc8c14,#ffbd52);
+  --cad-dimension:light-dark(#546274,#cbdbed);
+  --cad-leader:light-dark(#8999ab,#74879d);
+  --axis-x:light-dark(#b8413e,#ff8b84);
+  --axis-y:light-dark(#278655,#7ed99a);
+  background:var(--cad-paper);
+  min-height:0;
+}
+.cad-canvas>.workspace-svg,.cad-canvas>.coordinate-rulers{height:100%}
+.cad-canvas .cad-sheet{stroke:var(--cad-sheet-edge);stroke-width:1.6}
+.cad-canvas .cad-bore-datum{stroke:light-dark(#113967,#b5e1f9);stroke-width:.65}
+.cad-canvas .cad-annotations{user-select:none;font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+.cad-canvas .cad-dimensions{fill:var(--cad-dimension);font-size:13px;letter-spacing:.2px;font-variant-numeric:tabular-nums}
+.cad-canvas .cad-dim-line{fill:none;stroke:var(--cad-leader);stroke-width:1}
+.cad-canvas .cad-dim-arrow{fill:light-dark(#697988,#b2c5d9)}
+.cad-canvas .cad-axes{font-size:11px;font-weight:600}
+.cad-canvas .cad-annotations text{paint-order:stroke;stroke:var(--cad-paper);stroke-width:3;stroke-linejoin:round}
+.cad-canvas .cad-handles{--accent:light-dark(#ed7614,#ffbc4e)}
+.cad-canvas .coordinate-grid path{stroke:light-dark(#182f4e,#c4e4ff)}
+.cad-canvas .material-width-outside{fill:var(--cad-paper)}
+.cad-canvas>.canvas-tools{top:10px;right:10px;filter:none}
+.cad-canvas .cad-snapping:not([open]){display:none}
+.cad-canvas .cad-snapping[open]{width:204px;border-radius:3px;box-shadow:0 4px 14px #18274230}
+.cad-canvas .cad-snapping>summary{min-height:26px;padding:6px 10px;background:var(--selected);font-weight:600}
+.cad-canvas .cad-snapping>summary::after{content:"×";float:right;font-size:16px;line-height:1}
+.cad-canvas .cad-snapping>div{position:static;width:auto;border:0;border-radius:0;box-shadow:none;padding:10px}
+.cad-canvas .cad-snapping label:not(.checkbox){display:grid;grid-template-columns:1fr 74px;align-items:center}
+.cad-canvas .cad-snapping select{min-width:0;width:100%;padding:3px;min-height:26px}
+.cad-canvas .canvas-hint{background:var(--cad-paper);padding:5px 8px;border:1px solid var(--border);color:var(--ink)}

@@ -1,0 +1,187 @@
+/* Compact tool strip in the 3D workspace, independent of the print report. */
+.load-planner{flex:none;min-width:0;container-type:inline-size}
+.loading .plan-tools,.loading .plan-note{
+  display:flex;align-items:center;gap:4px;padding:4px 9px;
+  background:linear-gradient(light-dark(#fbfcfe,#293a4e),light-dark(#edf2f8,#1b2a39));
+  border-bottom:1px solid var(--border);color:var(--ink)
+}
+.loading .plan-tools button,.loading .plan-note button{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:26px;min-width:0;
+  padding:3px 10px;font:500 13px/1.4 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  background:transparent;color:var(--ink);border:1px solid transparent;border-radius:2px;white-space:nowrap;box-shadow:none
+}
+.loading .plan-tools button:first-child{
+  color:light-dark(#124b90,#d7eaff);font-weight:600;background:var(--selected);border-color:var(--hover-border);
+}
+.loading .plan-tools button:hover:enabled,.loading .plan-note button:hover:enabled{
+  color:var(--ink);border-color:var(--hover-border);background:var(--hover)
+}
+.loading .plan-tools button:disabled{opacity:.46}
+.loading .plan-tools b{padding:0 4px;color:#fff;background:#3165a1;font-size:11px;line-height:16px;border-radius:2px}
+.loading .plan-tools .plan-alert{color:light-dark(#a63b16,#ffba91)}
+.loading .plan-tools .plan-alert b{background:#bc4d1a}
+.loading .plan-note{font-size:12px;background:light-dark(#edf6ff,#20364e);gap:6px;flex-wrap:wrap}
+.loading .plan-note span{flex:1;min-width:0;line-height:1.6}
+.loading .plan-note strong{font-weight:600;color:light-dark(#225797,#a5cefa)}
+.loading .plan-note button{font-size:12px;min-height:21px;padding:1px 6px;border-color:var(--border);background:var(--panel)}
+.loading .plan-note button.plan-dismiss{background:none;border-color:transparent;font-size:17px;padding:0 5px}
+.loading .plan-note progress{width:65px;height:8px;accent-color:#2865a9}
+.loading .lc-shortage button.plan-reason{
+  display:inline-flex;padding:0 3px;min-height:0;vertical-align:baseline;border:0;
+  color:inherit;background:none;margin-left:12px;font-size:inherit;text-decoration:underline;text-underline-offset:2px
+}
+.loading .lc-shortage button.plan-reason:hover{color:var(--ink)}
+.loading .plan-star{color:light-dark(#a26100,#ffbd3e);font-style:normal;margin-right:3px}
+.loading:not(.cad-page) .load-planner{margin-bottom:9px;border:1px solid var(--border)}
+@container (max-width:802px){
+  .loading .plan-tools{gap:2px;padding-inline:5px;justify-content:flex-start}
+  .loading .plan-tools button{gap:4px;padding:3px 5px;font-size:12px}
+}
+@container (max-width:670px){
+  .loading .plan-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .loading .plan-tools{gap:2px;padding-inline:4px;justify-content:space-between}
+  .loading .plan-tools button{gap:3px;padding:3px;font-size:12px}
+}
+@container (max-width:430px){
+  .loading .plan-tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container (max-width:329px){
+  .loading .plan-tools{display:grid;grid-template-columns:1fr 1fr}
+  .loading .plan-tools button{font-size:13px;min-height:33px}
+}
+@media print{.load-planner{display:none!important}}
+
+/* Analysis windows follow the CAD dialog palette and keyboard focus rules. */
+.app dialog.cad-dialog[data-kind=priority]{width:610px}
+.app dialog.cad-dialog[data-kind=shortfall]{width:810px}
+.app dialog.cad-dialog[data-kind=vacancy]{width:1100px;--pad:13px;--space:10px}
+.app .cad-dialog:is([data-kind=shortfall],[data-kind=vacancy],[data-kind=priority]) p{margin:0;font-size:13px}
+.app .cad-dialog:is([data-kind=shortfall],[data-kind=vacancy],[data-kind=priority]) .modal-actions small{margin-right:auto}
+.plan-overview,.diag-heading,.diag-cap,.diag-title,.load-strip,.space-legend,.space-slider,.space-heading,.space-caption{
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;min-width:0;font-size:13px;
+}
+.plan-overview strong,.diag-heading strong,.diag-cap strong,.diag-title strong,.load-strip strong{
+  margin-right:auto;color:var(--dlg-blue);font-weight:600
+}
+.app .cad-dialog .cad-dialog-body .plan-overview button{min-height:26px;padding:3px 9px;font-size:12px}
+.plan-priorities,.diag-list,.diag-bins,.space-rows{
+  overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;border:1px solid var(--dlg-edge)
+}
+.plan-priorities{max-height:clamp(135px,42dvh,460px)}
+.app .cad-dialog-body .plan-priorities label{
+  display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:10px;
+  align-items:center;padding:8px 12px;cursor:pointer;border-bottom:1px solid var(--dlg-line);font-size:14px
+}
+.plan-priorities label:last-child{border:none}
+.plan-priorities label:hover{background:var(--dlg-hover)}
+.plan-priorities label.marked{background:var(--dlg-selected)}
+.plan-priorities i,.diag-list i{flex:none;width:10px;height:10px;border-radius:1px}
+.plan-priorities span,.diag-detail,.diag-list span,.space-origin{overflow-wrap:anywhere;min-width:0}
+.app .cad-dialog .plan-priorities label>span{margin:0;justify-self:stretch;text-align:left}
+.app .cad-dialog .plan-priorities label>span:last-child{text-align:right}
+.plan-priorities small,.space-rows small{display:block}
+.plan-priorities label span:last-child small,.diag-bins .low{color:light-dark(#b0411d,#ffbc94)}
+.diag-board,.space-board{display:grid;grid-template-columns:minmax(148px,25%) minmax(0,1fr);gap:12px}
+.diag-heading span,.diag-cap span,.diag-info,.diag-tested{color:var(--dlg-muted);font-size:12.5px}
+.diag-board .diag-list{max-height:50dvh;border-color:var(--dlg-line);background:var(--dlg-fill)}
+.app .cad-dialog .cad-dialog-body :is(.diag-list,.diag-bins,.space-rows) button{
+  display:flex;width:100%;min-width:0;align-items:center;justify-content:flex-start;gap:8px;
+  padding:9px 10px;border:0;border-bottom:1px solid var(--dlg-line);border-radius:0;
+  box-shadow:none;font-size:13px;text-align:left;white-space:normal
+}
+.app .cad-dialog .cad-dialog-body :is(.diag-list,.diag-bins,.space-rows) button:not([aria-pressed=true]):not(:hover){background:var(--panel)}
+.app .cad-dialog .cad-dialog-body :is(.diag-list,.diag-bins,.space-rows) button[aria-pressed=true]:hover{background:#295d9e;color:white}
+.diag-list b,.diag-bins b{white-space:nowrap;font-weight:600;flex:none}
+.diag-list b{margin-left:auto}
+.diag-title{font-size:15px;margin:0 0 4px}
+.diag-title span{font-size:12px;color:light-dark(#8c5600,#ffc571)}
+.diag-title b{color:light-dark(#a8401b,#ffc594);font-size:13px;font-weight:600}
+.diag-info{margin-bottom:11px}
+.diag-cause{margin:8px 0;padding:10px 14px;border-left:3px solid #d38a30;background:light-dark(#fff7ea,#392d22)}
+.diag-cause strong{color:light-dark(#923e0a,#ffcc93);font-weight:600}
+.diag-cause p+p{padding-top:5px}
+.diag-tested{padding:4px 0}
+.diag-tested b{font-weight:600;color:var(--dlg-text)}
+.diag-tested>div{display:flex;flex-wrap:wrap;gap:4px 16px;padding:3px 0}
+.diag-cap{margin:10px 0 6px}
+.diag-bins{max-height:125px}
+.app .cad-dialog .cad-dialog-body .diag-bins button{flex-wrap:wrap;font-size:12px;gap:4px 15px;min-height:30px;padding:6px 9px}
+.diag-bins button span:last-child{margin-left:auto;color:var(--dlg-blue);font-weight:600}
+
+.space-heading{gap:9px 24px;background:var(--dlg-fill);border:1px solid var(--dlg-line);padding:8px 12px}
+.app .cad-dialog-body .space-heading label{display:flex;align-items:center;flex-wrap:nowrap;gap:6px;margin-right:auto}
+.app .cad-dialog-body .space-heading label svg{flex:none}
+.space-heading>div{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.space-heading span{color:var(--dlg-muted)}
+.space-heading strong{font-size:15px;font-weight:600;color:var(--dlg-blue)}
+.space-board{grid-template-columns:minmax(0,1fr) minmax(226px,26%);gap:10px}
+.space-view,.space-list{
+  min-width:0;min-height:0;display:flex;flex-direction:column;
+  border:1px solid var(--dlg-edge);height:clamp(345px,56dvh,600px)
+}
+.space-view{height:auto;min-height:clamp(345px,56dvh,600px)}
+.space-scene{position:relative;display:flex;flex:1;min-height:202px;min-width:0}
+.space-scene .load-stage{min-height:0;background:var(--panel)}
+.space-scene .load-scene{flex:1;display:flex}
+.space-scene .load-stage canvas{min-width:0}
+.space-rows{min-height:0;flex:1;border:0}
+.space-rows button span:first-child{font-size:12px;min-width:20px}
+.space-rows button[aria-pressed=true] small{color:inherit}
+.space-rows>p{padding:12px}
+.space-origin{display:flex;flex-direction:column;gap:3px;font-size:12px;background:var(--dlg-fill);border-top:1px solid var(--dlg-line);padding:8px 10px}
+.space-origin strong{font-size:13px;color:var(--dlg-blue)}
+.space-origin button{margin-top:4px}
+.load-strip{background:var(--dlg-strip);padding:6px 8px;border-bottom:1px solid var(--dlg-edge);justify-content:space-between;gap:6px}
+.load-segments{display:inline-flex;align-items:center;flex-wrap:wrap;gap:0}
+.app .cad-dialog .cad-dialog-body .space-board :is(.load-strip,.space-origin,.space-slider) button{
+  padding:3px 9px;min-height:25px;min-width:26px;font-size:12px
+}
+.app .cad-dialog-body .load-segments button+button{margin-left:-1px;border-radius:0}
+.space-legend,.space-slider,.space-caption{gap:8px 15px;padding:6px 12px;font-size:12px}
+.space-legend{padding-block:4px 8px}
+.space-legend span{display:inline-flex;align-items:center;gap:5px}
+.space-legend span:before{content:'';width:12px;height:10px;border:1px solid #006e67;background:#64d8c3}
+.space-legend span+span:before{background:#c2d0de;border-color:#8399ad}
+.space-legend small{margin-left:auto}
+.space-slider{background:var(--dlg-fill);border-top:1px solid var(--dlg-line);gap:7px 12px}
+.space-slider>span{min-width:64px}
+.space-slider b{font-weight:500;text-align:right;min-width:62px}
+.space-slider label{display:flex;align-items:center;flex-wrap:nowrap}
+.space-slider input[type=range]{flex:1;min-width:52px}
+.app .cad-dialog .cad-dialog-body .space-slider input[type=number]{width:76px;padding:2px 5px;min-height:24px;font-size:12px}
+.space-section{position:absolute;inset:0;display:flex;flex-direction:column;min-height:0}
+.space-plan{flex:1;padding:20px;min-height:0}
+.space-plan svg{width:100%;height:100%;display:block;overflow:visible;color:var(--dlg-blue)}
+.space-plan polygon{stroke:light-dark(#617891,#aec4d4);fill:light-dark(#c2d0de,#43566b)}
+.space-plan polygon:hover{fill:light-dark(#adc1d6,#54799e)}
+.space-empty{fill:light-dark(#83e2d0,#208375)}
+.space-caption{border-top:1px solid var(--dlg-line);justify-content:space-between}
+.space-caption b{font-weight:600;color:light-dark(#076957,#66e1cf)}
+@media (max-width:800px){
+  .space-board,.diag-board{grid-template-columns:minmax(0,1fr)}
+  .space-list{height:auto;max-height:300px}
+  .space-view{min-height:425px}
+  .space-rows{flex:1 1 auto;min-height:62px}
+  .space-legend,.space-heading{gap:5px 12px}
+  .space-legend small{width:100%}
+  .diag-board .diag-list{max-height:115px}
+}
+@media (max-width:540px){
+  .app dialog.cad-dialog:is([data-kind=shortfall],[data-kind=vacancy],[data-kind=priority]){--pad:10px;--space:8px}
+  .app .cad-dialog-body .space-heading label{width:100%}
+  .space-heading{justify-content:space-between;padding:6px;gap:5px}
+  .space-heading>div{display:block;font-size:12px}
+  .space-heading strong{display:block;font-size:13px}
+  .space-slider,.space-caption{gap:4px;padding:6px}
+  .space-slider>span{min-width:50px}
+  .app .cad-dialog .cad-dialog-body .space-board .load-strip button{padding-inline:6px}
+  .space-slider input[type=range]{min-width:25px}
+  .space-plan{padding:10px}
+  .space-legend{padding-inline:6px}
+  .app .cad-dialog:is([data-kind=shortfall],[data-kind=vacancy],[data-kind=priority]) .cad-dialog-body .modal-actions{gap:5px;flex-wrap:wrap}
+  .app .cad-dialog:is([data-kind=shortfall],[data-kind=vacancy],[data-kind=priority]) .cad-dialog-body .modal-actions>button{padding:5px 7px;font-size:12px;min-width:48px}
+  .plan-overview{gap:5px}
+  .plan-overview strong{width:100%}
+  .app .cad-dialog-body .plan-priorities label{gap:6px;padding:7px}
+}
+

@@ -1,0 +1,103 @@
+{
+  "format": 1,
+  "python": {
+    "version": "3.13.17",
+    "url": "https://www.python.org/ftp/python/3.13.17/python-3.13.17-embed-amd64.zip",
+    "sha256": "9e35319bffedab8b36ad44d8f377cb4f1733bcec257a0b6d04d94f01486ddb38"
+  },
+  "wheels": [
+    {
+      "name": "mini-racer",
+      "version": "0.14.1",
+      "python": [
+        "312",
+        "313"
+      ],
+      "url": "https://files.pythonhosted.org/packages/78/60/e0708ea8533e928f10f985be35af4c02dd2b61f4a7501dc88e8c927d85e5/mini_racer-0.14.1-py3-none-win_amd64.whl",
+      "sha256": "4abd58c62c9955988dbc0cbf5a798914334fe570d2b192f8890bec20135ab6d1",
+      "bytes": 15515732
+    },
+    {
+      "name": "quickjs-ng",
+      "version": "0.18.0.2",
+      "python": [
+        "312",
+        "313"
+      ],
+      "url": "https://files.pythonhosted.org/packages/3a/a4/0ae05fdc11814a2ef93a9cb18f271bd4399f2c2bf166825bb88506d10f91/quickjs_ng-0.18.0.2-cp310-abi3-win_amd64.whl",
+      "sha256": "b8d7376657094402ea6c214c9017633fb015568d0242ed1cb41c19620388864d",
+      "bytes": 401365
+    },
+    {
+      "name": "spyrrow",
+      "version": "0.10.0",
+      "python": [
+        "312"
+      ],
+      "url": "https://files.pythonhosted.org/packages/93/14/c36d27c7b15bfde851a4dc09c271144ca247883b739e6c0aa40843e55d7e/spyrrow-0.10.0-cp312-cp312-win_amd64.whl",
+      "sha256": "05141ea6a22113bd4fa6b4e2e07c05462a24c6da12f3b9a2f9e715b2f2fd4a18",
+      "bytes": 709951
+    },
+    {
+      "name": "spyrrow",
+      "version": "0.10.0",
+      "python": [
+        "313"
+      ],
+      "url": "https://files.pythonhosted.org/packages/7e/67/29b04fc73be95731cfe410cc0428930bf0905ddfd933092aa6fcf46d0aef/spyrrow-0.10.0-cp313-cp313-win_amd64.whl",
+      "sha256": "c44fca557b1cad351c7d3b8bc301dd3d665a8d2016b85f2e85751cbc1f71f41f",
+      "bytes": 709467
+    },
+    {
+      "name": "python-libnest2d",
+      "version": "0.1.3",
+      "python": [
+        "312"
+      ],
+      "url": "https://files.pythonhosted.org/packages/bf/9d/4d128b6428d1cd2ef6f925270a74a669f831462d6b6ad5e8ac81a00fd384/python_libnest2d-0.1.3-cp312-cp312-win_amd64.whl",
+      "sha256": "0084e53383c215a5566703b953c4638aeade5ecb3250fd3ab44dab533b25f348",
+      "bytes": 1239001
+    },
+    {
+      "name": "python-libnest2d",
+      "version": "0.1.3",
+      "python": [
+        "313"
+      ],
+      "url": "https://files.pythonhosted.org/packages/5d/62/c42b3d5fd8cf5174144788cd5fd5a17f0cc5f2cf60d7abb79ed659ee4708/python_libnest2d-0.1.3-cp313-cp313-win_amd64.whl",
+      "sha256": "b8e864651033a7497f466c56353e6d5c6e71f3b44220cfd7598cc38b535c7319",
+      "bytes": 1239026
+    },
+    {
+      "name": "pyclipper",
+      "version": "1.4.0",
+      "python": [
+        "312"
+      ],
+      "url": "https://files.pythonhosted.org/packages/97/77/dfea08e3b230b82ee22543c30c35d33d42f846a77f96caf7c504dd54fab1/pyclipper-1.4.0-cp312-cp312-win_amd64.whl",
+      "sha256": "d1e5498d883b706a4ce636247f0d830c6eb34a25b843a1b78e2c969754ca9037",
+      "bytes": 104619
+    },
+    {
+      "name": "pyclipper",
+      "version": "1.4.0",
+      "python": [
+        "313"
+      ],
+      "url": "https://files.pythonhosted.org/packages/ba/42/0a1920d276a0e1ca21dc0d13ee9e3ba10a9a8aa3abac76cd5e5a9f503306/pyclipper-1.4.0-cp313-cp313-win_amd64.whl",
+      "sha256": "d4b2d7c41086f1927d14947c563dfc7beed2f6c0d9af13c42fe3dcdc20d35832",
+      "bytes": 104007
+    },
+    {
+      "name": "packingsolver",
+      "version": "0.1.1521",
+      "python": [
+        "312",
+        "313"
+      ],
+      "url": "https://files.pythonhosted.org/packages/0c/15/b10e828e27bf5ba52907f32a44f72e2a1e59b161eb61377a81f105a46eef/packingsolver-0.1.1521-cp312-abi3-win_amd64.whl",
+      "sha256": "599d550329eb1b6f210f236432cbafae182496019fde58274ae6128df71d104f",
+      "bytes": 5457827
+    }
+  ]
+}

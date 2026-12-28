@@ -1,0 +1,151 @@
+/* The named page applies to Studio reports only. Browser printing elsewhere
+   and the independent PDF / SVG / DXF drawing exports keep their own layout. */
+@page studioReport{
+  size:auto;margin:11mm 12mm 15mm;
+  @bottom-left{
+    content:"Nest Studio";width:50%;border-top:1px solid #9cb2ca;color:#31527b;
+    font:600 8.5pt "Segoe UI",sans-serif;vertical-align:middle
+  }
+  @bottom-right{
+    content:"第 " counter(page) " 页  /  共 " counter(pages) " 页";
+    width:50%;border-top:1px solid #9cb2ca;color:#405d7c;
+    font:8.5pt "Microsoft YaHei",sans-serif;vertical-align:middle;text-align:right
+  }
+}
+@media screen{
+  .ns-print-root{display:none}
+  .cad-dialog .ns-report{font-size:12px}
+  .cad-dialog .ns-report .ns-sheet{max-height:clamp(160px,100dvh - 560px,263px)}
+}
+@media print{
+  html:has(.ns-print-root),body:has(.ns-print-root){
+    color-scheme:light!important;background:#fff;margin:0;padding:0;height:auto;overflow:visible
+  }
+  body:has(.ns-print-root)>:not(.ns-print-root),body:has(.ns-print-root) dialog{display:none!important}
+  .ns-print-root{page:studioReport;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .ns-print-root .ns-report{color-scheme:light}
+}
+
+.ns-report{
+  --accent:light-dark(#215997,#9bc7ff);
+  --paper:light-dark(white,#1b252d);
+  --ink:light-dark(#14273d,#edf4ff);
+  --muted:light-dark(#485f78,#b6c8db);
+  --rule:light-dark(#afc2d6,#526981);
+  --border:light-dark(#c7d4e2,#41576c);
+  --stripe:light-dark(#f4f7fb,#202f40);
+  --band:light-dark(#e4edf8,#283e55);
+  font:9pt/1.45 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;color:var(--ink);background:var(--paper);overflow-wrap:anywhere
+}
+.ns-report-head{break-inside:avoid;break-after:avoid}
+.ns-title{
+  display:flex;gap:14px;align-items:center;min-height:38px;padding:0 0 8px;
+  border-bottom:2.5px solid var(--accent);
+}
+.ns-brand{display:flex;align-items:center;gap:6px;font:650 14pt "Segoe UI",sans-serif;color:var(--accent);white-space:nowrap}
+.ns-report .ns-title h2,.cad-dialog .ns-report .ns-title h2{
+  font-size:14pt;line-height:1.3;padding-left:14px;margin:0;white-space:nowrap;
+  color:var(--ink);border-left:1px solid var(--rule);font-weight:600
+}
+.ns-project{margin-left:auto;text-align:right;color:var(--muted);font-size:10pt;min-width:0}
+.ns-meta{display:flex;align-items:center;flex-wrap:wrap;gap:5px 0;color:var(--muted);font-size:8.6pt;margin:9px 0}
+.ns-meta>span{padding-inline:12px;line-height:1.35}
+.ns-meta>span:first-child{padding-left:0}
+.ns-meta>span+span{border-left:1px solid var(--rule)}
+.ns-readings,.ns-report .lc-balance{
+  display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none;
+  margin:0;padding:0;align-items:stretch;background:var(--stripe);border-radius:0;
+  border:1px solid var(--rule);break-inside:avoid
+}
+.ns-readings>div,.ns-report .lc-balance>div{
+  padding:7px 4px;text-align:center;min-width:0;border:0;grid-column:auto;
+}
+.ns-readings>div+div,.ns-report .lc-balance>div+div{border-left:1px solid var(--border)}
+.ns-readings dt,.ns-report .lc-balance dt{font-size:8.2pt;color:var(--muted);margin:0 0 3px}
+.ns-readings dd,.ns-report .lc-balance dd{margin:0;font-size:10.5pt;font-weight:600;line-height:1.35}
+.ns-readings>div:first-child{background:var(--band)}
+.ns-readings>div:first-child dd{color:var(--accent);font-size:11.5pt}
+.ns-report h3,.ns-report .lc-summary h3:first-child{
+  font-size:10.4pt;line-height:1.3;font-weight:600;color:var(--accent);
+  margin:14px 0 7px;padding-left:8px;border-left:3px solid currentColor;break-after:avoid;break-inside:avoid
+}
+.ns-report h3 small{font-size:8.5pt;color:var(--muted);font-weight:400}
+.ns-report .lc-summary,.ns-report .lc-paper,.ns-report .lc-scroll{
+  display:block;overflow:visible;padding:0;border:none;border-radius:0;margin:0;height:auto;min-height:0
+}
+.ns-report table{
+  width:100%;table-layout:fixed;border-collapse:collapse;margin:0;
+  color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums
+}
+.ns-report table :is(th,td){
+  padding:4px 7px;white-space:normal;overflow-wrap:anywhere;
+  border:1px solid var(--border);line-height:1.33;font-size:8.5pt;text-align:right;
+}
+.ns-report table thead{display:table-header-group;break-after:avoid}
+.ns-report table thead th{border-color:var(--rule);background:var(--band);color:var(--ink);font-weight:600}
+.ns-report tr{break-inside:avoid}
+.ns-report tbody tr:nth-child(even){background:var(--stripe)}
+.ns-report .lc-dot{width:9px;height:9px;border-radius:0;border:1px solid #102e512f;margin-right:6px;vertical-align:baseline}
+.ns-report .lc-shortage{color:#983311}
+.ns-report div.lc-shortage{margin:8px 0;border-radius:0;padding:6px 10px;font-size:9pt;break-inside:avoid}
+.ns-report .lc-summary table :is(td,th):first-child{text-align:left;width:26%}
+.ns-report .lc-summary .lc-scroll:first-of-type :is(td,th):first-child{text-align:center;width:9%}
+.ns-report .lc-summary .lc-scroll:last-child td:last-child.lc-shortage{font-weight:bold}
+
+/* Cutting lengths and the original scaled segments. */
+.ns-report .lc-balance>div{padding-block:5px}
+.ns-report .lc-balance dd{font-size:9.3pt}
+.ns-report .lc-notes,.ns-report .lc-legend{font-size:8.5pt;gap:14px;color:var(--muted);break-after:avoid}
+.ns-report .lc-legend i{border-radius:0}
+.ns-report .lc-scale{margin-top:7px;break-after:avoid}
+.ns-report .linear-bar{break-inside:avoid;padding:11px 0 0;border:none}
+.ns-report .lc-caption{
+  display:flex;gap:10px;align-items:center;color:var(--muted);
+  font-size:8.6pt;break-after:avoid;break-inside:avoid
+}
+.ns-report .lc-index{border-radius:0;padding:2px 8px;background:var(--band);color:var(--accent);font-weight:650}
+.ns-report .lc-caption :is(strong,.lc-percent){font-size:9pt}
+.ns-report .lc-count{display:inline}
+.ns-report .lc-track{height:36px;margin:5px 0;border-radius:0;break-inside:avoid;break-after:avoid}
+.ns-report .lc-segment{border-right:1px solid #eff6ff}
+.ns-report .ns-cut-cad .lc-segment{color:white}
+.ns-report .lc-segment span,.ns-report .lc-segment strong{font-size:8.3pt;line-height:1.3}
+.ns-report .linear-bar :is(td,th):first-child{width:8%;text-align:center}
+.ns-report .linear-bar :is(td,th):nth-child(2){width:30%;text-align:left}
+.ns-report .linear-bar :is(td,th){padding-block:3px}
+.ns-report .lc-nodata{min-height:0;margin:15px 0}
+
+/* Vector sheet and component silhouettes. */
+.ns-sheet{
+  width:100%;display:block;max-height:96mm;background:white;border:1px solid var(--rule);
+  break-inside:avoid;print-color-adjust:exact
+}
+.ns-report .cad-report-table :is(th,td):first-child{width:9%;text-align:center}
+.ns-report .cad-report-table :is(th,td):nth-child(2){width:32%;text-align:left}
+.ns-report .cad-report-table :is(th,td):nth-child(3){width:28%;text-align:center}
+.ns-report .cad-report-table svg{width:43px;height:24px;margin-right:12px;vertical-align:middle}
+
+/* Bin view and ordered positions. Repeat the bin identifier in the table head. */
+.ns-report .ns-load .lc-summary .lc-scroll:first-of-type :is(th,td){padding-inline:4px}
+.ns-report .ns-load .lc-summary .lc-scroll:last-child :is(th,td):nth-child(2){width:24%}
+.ns-report .ns-coordinates{margin:10px 0 0;font-size:8.5pt;color:var(--muted);break-after:avoid}
+.ns-bin{margin-top:12px}
+.ns-bin-head{
+  display:grid;grid-template-columns:46% 1fr;align-items:center;gap:15px;
+  padding:8px 12px;border:1px solid var(--rule);border-bottom:none;break-inside:avoid;break-after:avoid
+}
+.ns-load-drawing{display:block;height:36mm;width:100%}
+.ns-load-drawing :is(polygon,polyline){vector-effect:non-scaling-stroke;stroke-width:.85}
+.ns-load-drawing polyline{stroke-width:1.1}
+.ns-bin-head h3{margin:0 0 9px}
+.ns-bin-head dl{margin:0;display:grid;gap:3px 14px;grid-template-columns:1fr 1fr}
+.ns-bin-head dt{color:var(--muted);font-size:8pt}
+.ns-bin-head dd{margin:0;font-size:10pt;font-weight:600}
+.ns-bin table :is(th,td){padding:4px;font-size:8.3pt}
+.ns-bin table :is(th,td):first-child{text-align:center;width:6%}
+.ns-bin table :is(th,td):nth-child(2){text-align:left;width:24%}
+.ns-bin table :is(th,td):nth-child(6){width:23%}
+.ns-bin table :is(th,td):nth-child(7){width:13%}
+.ns-bin table :is(th,td):nth-child(8){width:11%}
+

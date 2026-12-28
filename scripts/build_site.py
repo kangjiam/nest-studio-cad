@@ -78,11 +78,6 @@ def build():
     ensure(inventory(OUT)==files,"distribution differs from checked inputs")
     (OUT/"build-manifest.json").write_bytes(MANIFEST.read_bytes())
     print(f"Checked {len(files)} static files and their SHA-256 digests.")
-    # Package the already-verified public assets, without altering any site file.
-    import sys
-    sys.path.insert(0, str(ROOT / "scripts"))
-    from build_windows import build_portable
-    build_portable(OUT)
 
 if __name__=="__main__":
     build()

@@ -1,0 +1,236 @@
+/* Preview is a top-level native dialog. Keep CAD controls out of the paper. */
+@media screen{
+  html:has(.ns-preview[open]){overflow:hidden}
+  dialog.ns-preview[open],dialog.ns-dwg-dialog{
+    --edge:light-dark(#acbccf,#43586d);
+    --text:light-dark(#233b58,#e0ebf6);
+    --key:light-dark(#245997,#b4d6ff);
+    --press:light-dark(#d9eaff,#305070);
+    --field:light-dark(white,#1b2a3c);
+    --strip:linear-gradient(light-dark(#fcfdff,#2b3c50),light-dark(#e5ebf3,#233245));
+    font:13px/1.4 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+    font-variant-numeric:tabular-nums;
+  }
+  dialog.ns-preview[open]{
+    display:flex;flex-direction:column;position:fixed;inset:0;margin:0;padding:0;
+    width:100%;height:100dvh;max-width:none;max-height:none;overflow:hidden;
+    color:var(--text);background:light-dark(#c9d2de,#131e2b);border:0;
+  }
+  :is(.ns-preview,.ns-dwg-dialog) :is(.ns-preview-title,.ns-preview-tools,.ns-preview-status){
+    display:flex;align-items:center;flex:none;gap:10px;user-select:none
+  }
+  :is(.ns-preview,.ns-dwg-dialog) button{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:4px;
+    color:inherit;background:none;border:1px solid transparent;border-radius:2px;
+    min-width:30px;min-height:31px;font:inherit
+  }
+  :is(.ns-preview,.ns-dwg-dialog) button:hover:enabled,:is(.ns-preview,.ns-dwg-dialog) button[aria-pressed=true]{
+    background:var(--press);color:var(--key);border-color:light-dark(#82acd9,#628ab8)
+  }
+  :is(.ns-preview,.ns-dwg-dialog) button:disabled{opacity:.38}
+  :is(.ns-preview,.ns-dwg-dialog) :is(input,button):focus-visible{outline:2px solid var(--key);outline-offset:-2px}
+  :is(.ns-preview,.ns-dwg-dialog) .ns-preview-title{
+    background:linear-gradient(#2c5e9e,#26538f);padding-left:12px;min-height:37px;color:white
+  }
+  .ns-preview-title h2{font-size:14px;white-space:nowrap}
+  .ns-preview-title>span{
+    opacity:.95;line-height:17px;padding-left:12px;border-left:1px solid #ffffff65;
+    margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  :is(.ns-preview,.ns-dwg-dialog) .ns-preview-title button{width:43px;align-self:stretch;flex:none;border:none;border-radius:0}
+  :is(.ns-preview,.ns-dwg-dialog) .ns-preview-title button:focus-visible{outline-color:white}
+  :is(.ns-preview,.ns-dwg-dialog) .ns-preview-title button:hover{background:#c63831;color:white}
+  .ns-preview .ns-preview-tools{
+    background:var(--strip);padding:8px 12px;border-bottom:1px solid var(--edge);
+    box-shadow:0 1px 4px #1b304420;position:relative;z-index:1;
+  }
+  :is(.ns-preview,.ns-dwg-dialog) .ns-preview-print{
+    flex:none;background:#285d9d;color:white;border-color:#1b4a82;padding-inline:14px;font-weight:600
+  }
+  :is(.ns-preview,.ns-dwg-dialog) .ns-preview-print:focus-visible{outline-color:white}
+  :is(.ns-preview,.ns-dwg-dialog) .ns-preview-print:hover:enabled{background:#164885;color:white;border-color:#113f75}
+  .ns-preview-tools>div{
+    display:flex;align-items:center;gap:4px;border-left:1px solid var(--edge);padding-left:10px
+  }
+  .ns-preview-tools .ns-preview-files{border:0;padding:0;gap:7px;white-space:nowrap}
+  .ns-preview .ns-preview-export{
+    border-color:var(--edge);background:var(--field);min-width:106px;font-weight:600
+  }
+  .ns-preview .ns-preview-excel,.ns-preview .ns-preview-word{min-width:116px}
+  .ns-preview .ns-preview-export:disabled{opacity:.75;cursor:progress}
+  .ns-cad-split{display:flex;position:relative;align-items:stretch}
+  .ns-preview .ns-preview-cad{border-radius:2px 0 0 2px;min-width:98px}
+  .ns-preview .ns-preview-files .ns-preview-cad[aria-busy=true] svg{display:none}
+  .ns-preview .ns-preview-files .ns-cad-toggle{
+    min-width:22px;padding:0;border:1px solid var(--edge);border-left:none;border-radius:0 2px 2px 0;
+    background:var(--strip)
+  }
+  .ns-preview .ns-cad-toggle::after{
+    content:"";border:4px solid transparent;border-top:5px solid currentColor;border-bottom:0
+  }
+  .ns-preview .ns-cad-toggle[aria-expanded=true]::after{transform:rotate(180deg)}
+  .ns-preview .ns-preview-files .ns-cad-toggle:is(:hover:enabled,[aria-expanded=true]){
+    background:var(--press);color:var(--key)
+  }
+  .ns-cad-options{
+    position:absolute;top:calc(100% + 3px);right:0;z-index:3;display:grid;gap:1px;padding:3px;
+    min-width:145px;max-height:calc(100dvh - 92px);overflow-y:auto;
+    border:1px solid var(--edge);background:var(--field);box-shadow:0 4px 14px #0a224135
+  }
+  .ns-preview .ns-preview-files .ns-cad-options button{
+    padding:6px 13px;gap:10px;justify-content:flex-start;font-size:13px
+  }
+  .ns-preview .ns-preview-files .ns-cad-options button svg{display:block;width:18px}
+  .ns-preview .ns-cad-options button:focus-visible{outline:1px solid var(--key);outline-offset:-1px;background:var(--press)}
+  dialog.ns-dwg-dialog{
+    position:fixed;inset:0;margin:auto;padding:0;width:min(398px,calc(100vw - 24px));
+    max-width:none;max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;
+    border:1px solid light-dark(#245087,#6189b6);border-radius:2px;
+    background:var(--field);color:var(--text);box-shadow:0 12px 36px #06193153
+  }
+  .ns-dwg-dialog::backdrop{background:light-dark(#15294150,#0309128f)}
+  .ns-dwg-dialog .ns-preview-title h2{margin:0 auto 0 0;color:white}
+  .ns-dwg-fields{
+    display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px 16px;
+    padding:22px clamp(14px,4vw,22px)
+  }
+  .ns-dwg-fields label{font:inherit;color:inherit;font-weight:600}
+  :is(.ns-preview,.ns-dwg-dialog) .ns-dwg-fields select{
+    width:100%;min-height:34px;padding:5px 7px;border-radius:2px;font:inherit;
+    color:var(--text);background:var(--field);border:1px solid var(--edge)
+  }
+  .ns-dwg-fields select:focus{outline:2px solid var(--key);outline-offset:-1px}
+  .ns-dwg-fields span{font-size:12px}
+  .ns-dwg-fields strong{font:600 13px Consolas,monospace;color:var(--key);padding-left:8px}
+  .ns-dwg-actions{
+    display:flex;justify-content:flex-end;gap:8px;padding:10px 14px;
+    border-top:1px solid var(--edge);background:var(--strip)
+  }
+  :is(.ns-preview,.ns-dwg-dialog) .ns-dwg-actions button{min-width:84px}
+  :is(.ns-preview,.ns-dwg-dialog) .ns-dwg-actions button[type=button]{background:var(--field);border-color:var(--edge)}
+  :is(.ns-preview,.ns-dwg-dialog) .ns-dwg-actions button[type=button]:hover{background:var(--press)}
+  .ns-preview-error{
+    flex:none;background:light-dark(#fff2e6,#452e20);color:light-dark(#913616,#ffc799);
+    border-bottom:1px solid var(--edge);padding:6px 12px;overflow-wrap:anywhere
+  }
+  .ns-preview .ns-preview-fit>button{padding-inline:9px}
+  .ns-preview-nav>span{margin:0 3px}
+  .ns-preview-nav input,.ns-preview .ns-preview-pct{
+    margin:0;min-height:27px;min-width:0;line-height:20px;text-align:center;background:var(--field);
+    padding:2px 4px;border:1px solid var(--edge);border-radius:1px;color:var(--text);
+    box-shadow:inset 0 1px 2px #102b4710
+  }
+  .ns-preview-nav input{width:48px}
+  .ns-preview .ns-preview-pct{min-width:55px}
+  .ns-preview .ns-preview-exit{
+    margin-left:auto;min-width:73px;border-color:var(--edge);background:var(--strip)
+  }
+  .ns-preview-desk{
+    flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px;
+    outline-offset:-2px;scrollbar-color:var(--edge) transparent
+  }
+  .ns-preview-desk:focus-visible{outline:1px solid var(--key)}
+  .ns-preview-frame{
+    position:relative;margin:auto;overflow:hidden;flex:none;background:white;
+    box-shadow:0 0 0 1px #253d5954,0 2px 7px #0a20353a,0 8px 22px #0a23321c
+  }
+  .ns-preview-page{
+    position:absolute;transform-origin:top left;left:0;top:0;overflow:hidden;
+    background:white;color-scheme:light;width:210mm;height:297mm;padding:11mm 12mm 0;
+    color:#14273d;text-size-adjust:none;-webkit-text-size-adjust:none
+  }
+  .ns-preview-clip{width:100%;height:271mm;overflow:clip}
+  .ns-preview-columns{
+    width:100%;height:100%;column-count:1;column-gap:24mm;column-fill:auto;
+    font-family:"Segoe UI","Microsoft YaHei",sans-serif
+  }
+  .ns-preview-columns .ns-continued{break-before:column;break-after:avoid}
+  .ns-preview-columns .ns-continued th{
+    border-color:var(--rule);background:var(--band);color:var(--ink);font-weight:600
+  }
+  .ns-preview-columns tbody tr:nth-child(odd of :not(.ns-continued)){background:var(--paper)}
+  .ns-preview-columns tbody tr:nth-child(even of :not(.ns-continued)){background:var(--stripe)}
+  .ns-preview-page footer{
+    display:flex;align-items:center;justify-content:space-between;height:15mm;
+    border-top:1px solid #9cb2ca;color:#405d7c;font:8.5pt "Microsoft YaHei",sans-serif
+  }
+  .ns-preview-page footer b{font:600 8.5pt "Segoe UI",sans-serif;color:#31527b}
+  .ns-preview .ns-preview-status{
+    min-height:29px;background:var(--strip);padding:4px 12px;
+    border-top:1px solid var(--edge);font-size:12px
+  }
+  .ns-preview-status>span{display:inline-flex;align-items:center;gap:6px}
+  .ns-preview-status>span+span{border-left:1px solid var(--edge);padding-left:11px}
+  .ns-preview-status .ns-preview-tip{margin-left:auto;border:none}
+}
+@media screen and (min-width:1351px) and (max-width:1390px){
+  .ns-preview .ns-preview-tools{gap:6px}
+  .ns-preview .ns-preview-files{gap:5px}
+}
+@media screen and (max-width:1350px){
+  .ns-preview .ns-preview-tools{gap:6px;padding:6px 8px}
+  .ns-preview-tools>div{padding-left:6px;gap:2px}
+  .ns-preview .ns-preview-fit>button{padding-inline:5px}
+  .ns-preview-fit button span{display:none}
+  :is(.ns-preview,.ns-dwg-dialog) .ns-preview-print{padding-inline:9px}
+  .ns-preview .ns-preview-exit{min-width:56px}
+  .ns-preview .ns-preview-files{gap:5px}
+  .ns-preview .ns-preview-export{min-width:98px}
+  .ns-preview .ns-preview-excel,.ns-preview .ns-preview-word{min-width:107px}
+}
+@media screen and (max-width:1150px){
+  :is(.ns-preview,.ns-dwg-dialog) .ns-preview-title{gap:7px;min-height:40px;padding-left:9px}
+  .ns-preview .ns-preview-tools{
+    display:grid;grid-template-columns:auto 1fr auto;gap:5px 2px;padding:6px 8px
+  }
+  .ns-preview .ns-preview-tools>div{border:0;padding:0}
+  .ns-preview .ns-preview-files{grid-column:1/-1;grid-row:1;margin-right:61px}
+  .ns-preview .ns-preview-nav{grid-column:1;grid-row:2}
+  .ns-preview .ns-preview-exit{grid-row:1;grid-column:3}
+  .ns-preview .ns-preview-zoom{grid-column:2;grid-row:2;justify-self:center}
+  .ns-preview .ns-preview-fit{grid-column:3;grid-row:2;justify-self:end}
+  :is(.ns-preview,.ns-dwg-dialog) button{min-height:34px;min-width:31px}
+  .ns-preview .ns-preview-fit>button{gap:3px;font-size:12px}
+  .ns-preview-nav input{width:40px}
+  .ns-preview .ns-preview-status{justify-content:space-between;gap:2px}
+  .ns-preview-status .ns-preview-tip{display:none}
+}
+@media screen and (min-width:480px) and (max-width:1150px){
+  .ns-preview .ns-preview-fit button span{display:inline}
+}
+@media screen and (max-width:779px){
+  .ns-preview .ns-preview-files{gap:4px;margin-right:49px}
+  .ns-preview .ns-preview-files button{gap:3px;min-width:0;padding-inline:5px;font-size:12px}
+  .ns-preview .ns-preview-files button svg{width:16px}
+  .ns-preview .ns-preview-exit{min-width:44px}
+}
+@media screen and (max-width:639px){
+  .ns-preview .ns-preview-files button svg{display:none}
+  .ns-preview .ns-preview-files button{padding-inline:6px}
+}
+@media screen and (max-width:519px){
+  .ns-preview-files .ns-export-prefix{display:none}
+}
+@media screen and (max-width:419px){
+  .ns-preview .ns-preview-files{gap:3px}
+  .ns-preview .ns-preview-files button{padding-inline:4px}
+  .ns-preview .ns-preview-tools{padding-inline:4px}
+  .ns-preview .ns-preview-tools>div:not(.ns-preview-files){gap:0}
+  .ns-preview .ns-preview-tools button:not(.ns-preview-print,.ns-preview-export,.ns-preview-exit,.ns-preview-pct,.ns-cad-toggle,.ns-cad-options button){
+    min-width:27px;padding-inline:2px
+  }
+  .ns-preview .ns-preview-pct{min-width:46px}
+  .ns-preview-nav input{width:33px}
+  .ns-preview-nav>span{margin:0 2px}
+  .ns-preview .ns-preview-files .ns-cad-toggle{min-width:20px}
+}
+@media screen and (max-width:379px){
+  .ns-preview .ns-preview-files button{padding-inline:3px}
+  .ns-preview .ns-preview-files button[aria-busy=true]{padding-inline:2px}
+}
+@media screen and (max-width:359px){
+  .ns-preview-files .ns-short-caption{display:none}
+  .ns-preview .ns-preview-files button{padding-inline:4px}
+  .ns-preview .ns-preview-files button[aria-busy=true]{font-size:11px}
+}
+@media print{dialog.ns-preview,dialog.ns-dwg-dialog{display:none!important}}

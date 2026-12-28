@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=/ACadSharp</PathMap>
+    <NoWarn>$(NoWarn);CS0618;CS0169;CS0649;CS0168;CS0219;CS1570;CS1572;CS1573;CS1574;CS1591;SYSLIB0051</NoWarn>
+  </PropertyGroup>
+</Project>

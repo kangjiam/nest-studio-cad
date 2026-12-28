@@ -1,0 +1,38 @@
+<div class="sketch-workspace"><header>
+  <div class="brand"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="2" fill="#fff"/><path stroke="#285799" stroke-width="3.6" d="M6 18V6l12 12V6" fill="none"/></svg>Nest Studio</div>
+  <span class="modeName" id="modeName"></span>
+  <span class="project" id="project"></span>
+  <button class="help" data-do="help" aria-label="操作帮助" title="操作帮助">?</button>
+  <button class="exit" data-do="exit" aria-label="退出绘制"><b>×</b>退出绘制</button>
+</header>
+<div class="ribbon" id="ribbon"></div>
+<main id="studio">
+  <aside class="tree panel" id="tree"></aside>
+  <section class="panel frame" id="plan">
+    <div class="panelTitle" id="planTitle"></div>
+    <div id="draw" aria-label="绘图画布" tabindex="0"></div>
+    <div id="hints" class="hints"></div>
+  </section>
+  <section class="panel frame" id="solid">
+    <div class="panelTitle" id="solidTitle"></div>
+    <div id="poseBar" hidden>
+      <strong>手动旋转</strong>
+      <div class="pose-steps" role="group" aria-label="手动旋转">
+        <button type="button" data-axis="X" data-do="turn-X" title="绕容器 X 轴正向旋转 90°" aria-label="绕 X 轴旋转 90°"><b>X</b>90°</button>
+        <button type="button" data-axis="Y" data-do="turn-Y" title="绕容器 Y 轴正向旋转 90°" aria-label="绕 Y 轴旋转 90°"><b>Y</b>90°</button>
+        <button type="button" data-axis="Z" data-do="turn-Z" title="绕容器 Z 轴正向旋转 90°" aria-label="绕 Z 轴旋转 90°"><b>Z</b>90°</button>
+        <button type="button" data-do="turn-reset" class="pose-reset" aria-label="复位货物方向" title="回到原始朝向，保持手动旋转">复位</button>
+      </div>
+    </div>
+    <div id="box" aria-label="三维预览"></div>
+    <div class="hints" id="boxhint"></div>
+  </section>
+  <aside class="properties panel">
+    <div class="panelTitle" id="propTitle"></div>
+    <div class="editor" id="editor"></div>
+    <div class="commit"><div id="validation" role="status"></div><button id="apply" data-do="apply"></button></div>
+  </aside>
+</main>
+<footer id="status"></footer>
+<dialog id="modal"><div class="dialogTitle"><span id="dialogTitle"></span><button data-do="dismiss" aria-label="关闭">×</button></div><div id="dialogBody"></div></dialog>
+</div>

@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DefaultItemExcludes>$(DefaultItemExcludes);ACadSharp/**</DefaultItemExcludes>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>partial</TrimMode>
+    <WasmBuildNative>false</WasmBuildNative>
+    <RunAOTCompilation>false</RunAOTCompilation>
+    <WasmStripILAfterAOT>false</WasmStripILAfterAOT>
+    <WasmEmitSymbolMap>false</WasmEmitSymbolMap>
+    <WasmEnableThreads>false</WasmEnableThreads>
+    <WasmEnableExceptionHandling>true</WasmEnableExceptionHandling>
+    <WasmFingerprintAssets>true</WasmFingerprintAssets>
+    <WasmEnableWebcil>true</WasmEnableWebcil>
+    <WasmEnableHotReload>false</WasmEnableHotReload>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <CompressionEnabled>false</CompressionEnabled>
+    <PathMap>$(MSBuildProjectDirectory)=/Drawing</PathMap>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="ReportDwg.cs" />
+    <ProjectReference Include="ACadSharp/ACadSharp.csproj" />
+    <TrimmerRootAssembly Include="ACadSharp" />
+    <TrimmerRootAssembly Include="System.Text.Encoding.CodePages" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,4 @@
+dialog.nest-sketch{position:fixed;inset:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;background:#e2e9f1;color:#143a68;border:none;overflow:auto;overscroll-behavior:contain;color-scheme:light}
+dialog.nest-sketch::backdrop{background:#e2e9f1}
+dialog.nest-sketch>div[role=alert]{padding:20px}
+html:has(dialog.nest-sketch[open]){overflow:hidden}

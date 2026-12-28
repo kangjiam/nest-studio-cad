@@ -1,0 +1,183 @@
+/* Only the expanded desktop frame uses these dimensions. */
+.linear.cad-page{
+  --lc-line:light-dark(#8c9fb2,#7f97af);--lc-frame:light-dark(#31537c,#abd0f3);
+  --lc-complete:light-dark(#203f2a,#d1e9dc);
+}
+.linear.cad-page .lca-hidden{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+.linear.cad-page .cad-body{height:auto;flex-direction:row}
+.linear.cad-page :is(.lca-mini,.cad-status button,.cad-tabs button,.lca-tree button,.lca-profile,.lca-delete){
+  min-height:0;background:transparent;color:var(--ink);padding:1px;border:1px solid transparent;border-radius:0;font:inherit;outline-offset:-2px
+}
+.linear.cad-page :is(.lca-mini,.cad-status button,.cad-tabs button,.lca-tree button,.lca-profile,.lca-delete):enabled:hover{
+  background:var(--hover);border-color:var(--hover-border)
+}
+.linear.cad-page input[type=number]{appearance:textfield;-moz-appearance:textfield}
+.linear.cad-page input::-webkit-inner-spin-button,.linear.cad-page input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.linear.cad-page .lca-field{
+  position:relative;display:flex;align-items:center;margin:0;min-width:0;line-height:1.1;
+  flex:1 1 auto;height:26px;background:var(--panel);border:1px solid var(--cad-edge);width:clamp(85px,6.15vw,120px)
+}
+.linear.cad-page .lca-field>input[type=number]{
+  flex:1;min-width:0;width:100%;height:100%;min-height:0;border:0;padding:1px 5px;background:transparent;color:transparent;
+  font:inherit;outline-offset:0;appearance:textfield;caret-color:var(--ink)
+}
+.linear.cad-page .lca-field>input[type=number]:focus{color:var(--ink)}
+.linear.cad-page .lca-field>input[type=number]:not(:focus)::placeholder{color:transparent}
+.linear.cad-page .lca-field>span{position:absolute;left:5px;right:22px;pointer-events:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.linear.cad-page .lca-field>input:focus+span{visibility:hidden}
+.linear.cad-page .lca-field>em{padding:0 5px 0 0;color:var(--muted);font-size:11px;font-style:normal;white-space:nowrap}
+.linear.cad-page .lca-field:focus-within,.linear.cad-page .lca-field:hover{border-color:var(--accent)}
+.linear.cad-page .cad-pair select{width:clamp(108px,7.1vw,143px)!important;font-size:inherit}
+.linear.cad-page .cad-pair+.cad-pair{margin-left:clamp(5px,.65vw,12px)}
+.linear.cad-page .cad-ribbon .cad-group:nth-child(4) button:first-child{font-weight:600;color:var(--accent)}
+.linear.cad-page button.cad-btn[aria-pressed=true]:not(:hover){background:transparent;border-color:transparent}
+.linear.cad-page button.cad-btn[aria-pressed=false] span{color:var(--muted);text-decoration:line-through}
+.linear.cad-page .lca-mini{width:22px;height:23px;flex:none;padding:0}
+.linear.cad-page .cad-title{gap:1px}
+.linear.cad-page .lca-tools{
+  display:flex;align-items:center;justify-content:space-between;gap:1px;padding:4px 7px;background:var(--page);border-bottom:1px solid var(--border)
+}
+.linear.cad-page .lc-files{margin:0}
+.linear.cad-page .lc-files summary{
+  border-radius:0;min-height:23px;padding:1px 3px;gap:1px;line-height:18px;background:transparent;border-color:transparent;color:var(--muted)
+}
+.linear.cad-page .lc-files summary:hover,.linear.cad-page .lc-files[open] summary{background:var(--hover);border-color:var(--hover-border)}
+.linear.cad-page .lc-files>div{min-width:146px;right:50%;transform:translateX(50%);border-radius:1px;box-shadow:0 4px 12px #14263f2e}
+.linear.cad-page .lc-files>div button{min-height:29px}
+.linear.cad-page .lca-tree{padding:8px 5px;background:var(--panel);flex:auto;overflow:auto;min-height:82px;scrollbar-width:thin}
+.linear.cad-page .lca-tree button{
+  width:max-content;min-width:100%;height:clamp(24px,2.8vh,29px);padding:1px 5px 1px 37px;
+  justify-content:flex-start;gap:7px;position:relative;font-size:clamp(12px,.73vw,13px)
+}
+.linear.cad-page .lca-tree button:first-child{padding-left:20px}
+.linear.cad-page .lca-tree button.child{padding-left:56px}
+.linear.cad-page .lca-tree button>span{position:absolute;margin-left:-15px;font-size:9px;color:var(--muted)}
+.linear.cad-page .lca-tree button:not(:first-child)::before{
+  content:"";width:11px;height:57%;border-left:1px dotted var(--lc-line);border-bottom:1px dotted var(--lc-line);position:absolute;left:9px;top:-7%
+}
+.linear.cad-page .lca-tree button.child::before{left:27px;width:18px}
+.linear.cad-page .lca-tree button.on{background:var(--selected);border-color:var(--hover-border);color:var(--accent)}
+.linear.cad-page .cad-props{border-top:0}
+.linear.cad-page .cad-props>div>span{padding-block:1px}
+.linear.cad-page .cad-title:has(+.cad-props){border-top:1px solid var(--cad-edge)}
+.linear.cad-page .cad-center>.lc-error,.linear.cad-page .mode-running{padding:8px 13px;background:var(--error-bg);border-bottom:1px solid var(--border)}
+.linear.cad-page .mode-running{background:var(--selected);color:var(--accent)}
+.linear.cad-page .lca-plot{
+  flex:1;min-height:0;min-width:0;overflow:auto;display:flex;flex-direction:column;align-items:flex-start;
+  background:var(--panel);scrollbar-width:thin;overscroll-behavior:contain
+}
+.linear.cad-page .lca-plot .lc-shortage{width:100%;margin:0;border-radius:0;position:sticky;left:0}
+.linear.cad-page .lca-index,.linear.cad-page .lca-piece{cursor:pointer}
+.linear.cad-page .lca-index:is(:hover,:focus) rect{fill:var(--selected);stroke:var(--accent)}
+.linear.cad-page .lca-piece:hover rect{stroke:#e48a13;stroke-width:2}
+.linear.cad-page .lca-graphic{flex:none;margin:auto;color:var(--lc-line)}
+.linear.cad-page .lca-graphic svg{display:block;user-select:none}
+.linear.cad-page .lca-expanded,.linear.cad-page .lc-pager{width:100%;padding:10px 16px;position:sticky;left:0;background:var(--panel)}
+.linear.cad-page .lc-pager{bottom:0;border-top:1px solid var(--border)}
+.linear.cad-page .lc-nodata{width:100%}
+.linear.cad-page .lc-wait{flex:1}
+.linear.cad-page .lc-result-body{padding:0;min-height:0;flex:1}
+.linear.cad-page :is(.lc-paper,.lc-summary){border:0;border-radius:0}
+.linear.cad-page .lc-table :is(th,td){padding:7px clamp(7px,.7vw,13px)}
+.linear.cad-page .cad-tabs button{
+  border:0;border-right:1px solid var(--cad-edge);gap:6px;padding:2px clamp(8px,1.1vw,21px);font-size:inherit
+}
+.linear.cad-page .cad-tabs button.active{background:var(--panel);color:var(--accent);font-weight:600;box-shadow:inset 0 2px 0 #216dcb}
+.linear.cad-page .cad-tabs button:nth-child(-n+2),.linear.cad-page .cad-tabs button:nth-child(7){color:var(--muted);padding-inline:10px;font-size:16px}
+.linear.cad-page .cad-tabs small{margin:auto 10px auto auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding-left:8px}
+.linear.cad-page .lca-filter{display:flex;padding:6px 8px;gap:8px;align-items:center}
+.linear.cad-page .lca-filter select{height:27px;font-size:13px;flex:1;border-radius:0;border-color:var(--cad-edge);padding:1px 7px}
+.linear.cad-page .lca-query{overflow:hidden;max-width:100%;white-space:nowrap;justify-content:flex-start;background:var(--selected)}
+.linear.cad-page .lca-head,.linear.cad-page .lca-item{
+  display:grid;grid-template-columns:clamp(45px,3.4vw,60px) minmax(0,1fr) minmax(66px,29%);
+  align-items:center;position:relative;font-size:clamp(12px,.73vw,13px)
+}
+.linear.cad-page .lca-head{background:var(--cad-gradient);min-height:28px;flex:none;border-block:1px solid var(--cad-edge)}
+.linear.cad-page .lca-head span{text-align:center;height:100%;line-height:26px;color:var(--ink);white-space:nowrap}
+.linear.cad-page .lca-head span+span{border-left:1px solid var(--cad-edge)}
+.linear.cad-page .lca-list{overflow:auto;min-height:30px;flex:1;scrollbar-width:thin}
+.linear.cad-page .lca-list>p{text-align:center;color:var(--muted);padding-top:28px}
+.linear.cad-page .lca-item{min-height:clamp(53px,6.34vh,68px);border-bottom:1px solid var(--border);background:var(--panel)}
+.linear.cad-page .lca-item.done{background:var(--cad-green);border-color:var(--cad-line);color:var(--lc-complete)}
+.linear.cad-page .lca-item.done:nth-child(even){background:var(--cad-green2)}
+.linear.cad-page .lca-item.short{background:var(--error-bg)}
+.linear.cad-page .lca-item.picked{background:var(--selected);outline:1px solid var(--hover-border);outline-offset:-1px;color:var(--ink)}
+.linear.cad-page .lca-item .lca-profile{width:100%;min-width:0}
+.linear.cad-page .lca-profile svg{width:100%;max-width:52px;max-height:45px}
+.linear.cad-page .lca-item input[type=text],.linear.cad-page .lca-item .lca-field{
+  padding:0;background:transparent;border:1px solid transparent;font:inherit;min-height:0;width:100%;height:21px;margin:0;
+}
+.linear.cad-page .lca-item input[type=text]{font-weight:600;line-height:1.25;padding-left:5px;text-overflow:ellipsis;display:block}
+.linear.cad-page .lca-item input[type=text]:is(:focus,:hover),.linear.cad-page .lca-item .lca-field:is(:focus-within,:hover){
+  background:var(--panel);border-color:var(--hover-border);color:var(--ink)
+}
+.linear.cad-page .lca-item .lca-field>span{right:0}
+.linear.cad-page .lca-item .lca-field>em{margin-left:auto}
+.linear.cad-page .lca-item .lca-name .lca-field:not(:focus-within)>span::after{content:' mm'}
+.linear.cad-page .lca-item .lca-name .lca-field:not(:focus-within)>em{display:none}
+.linear.cad-page .lca-qty{display:flex;align-items:center;min-width:0;justify-content:center;gap:0;text-align:right}
+.linear.cad-page .lca-qty>.lca-field{width:35%;flex:0 1 auto;min-width:28px;text-align:left}
+.linear.cad-page .lca-qty>span{white-space:nowrap}
+.linear.cad-page .lca-list .lca-qty.large{font-size:11px;letter-spacing:-.35px}
+.linear.cad-page .lca-list .lca-qty.large>.lca-field{min-width:33px}
+.linear.cad-page .lca-list .lca-qty.large>.lca-field>span{left:1px}
+.linear.cad-page .lca-list .lca-qty:focus-within>span{display:none}
+.linear.cad-page .lca-list .lca-qty:focus-within>.lca-field{width:95%}
+.linear.cad-page .lca-item .lca-delete{
+  position:absolute;top:1px;right:1px;opacity:0;width:17px;height:17px;background:var(--panel);color:var(--error)
+}
+.linear.cad-page .lca-item:is(:hover,:focus-within) .lca-delete{opacity:1}
+.linear.cad-page .lca-foot{
+  flex:none;min-height:30px;display:flex;align-items:center;gap:5px;padding:3px 8px;font-size:12px;
+  border-top:1px solid var(--cad-edge);background:var(--cad-soft);color:var(--muted)
+}
+.linear.cad-page .lca-foot i{display:block;width:10px;height:10px;border:1px solid var(--cad-edge);background:var(--panel)}
+.linear.cad-page .lca-foot i.ok{background:#9cd59a;border-color:#69ac6f}
+.linear.cad-page .lca-foot span{margin-left:auto}
+.linear.cad-page .lca-sheet{flex:1;min-height:0;padding:20px;overflow:auto}
+.linear.cad-page .lca-sheet h2{font-size:16px;margin:0 0 14px}
+.linear.cad-page .lca-sheet h2 small{font-weight:400}
+.linear.cad-page .lca-sheet>button{margin-top:16px}
+.linear.cad-page .lca-sheet :is(.lca-head,.lca-item){grid-template-columns:74px minmax(0,1fr) 175px;border-inline:1px solid var(--border)}
+.linear.cad-page .lca-sheet .lca-item{min-height:52px}
+.linear.cad-page .lca-sheet .lca-name{display:flex;gap:8px}
+.linear.cad-page .lca-sheet .lca-name input[type=text],.linear.cad-page .lca-sheet .lca-field{
+  height:30px;min-width:0;border:1px solid var(--cad-edge);background:var(--panel);color:var(--ink)
+}
+.linear.cad-page .lca-sheet .lca-name input[type=text]{flex:2}
+.linear.cad-page .lca-sheet .lca-item .lca-delete{opacity:1;right:6px;top:calc(50% - 10px);height:20px;width:20px}
+.linear.cad-page .lca-stock{padding:10px;border-bottom:1px solid var(--border);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.linear.cad-page .lca-stock label{display:flex;flex:1;flex-wrap:nowrap;white-space:nowrap;align-items:center}
+.linear.cad-page .lca-stock.picked{background:var(--selected)}
+.linear.cad-page .cad-status button{height:22px;min-width:21px;padding:1px 4px}
+.linear.cad-page .cad-status button[aria-pressed=true]{background:var(--selected);color:var(--accent);border-color:var(--hover-border)}
+.linear.cad-page .cad-status input[type=range]{min-height:0;height:20px;padding:0 4px;width:clamp(64px,6.4vw,119px);accent-color:var(--accent);cursor:pointer}
+.linear.cad-page .cad-status .lca-coord{margin-left:auto}
+.linear.cad-page .lca-settings{display:flex;gap:12px 24px;flex-wrap:wrap}
+.linear.cad-page .lca-settings label{flex-direction:row;align-items:center;flex-wrap:nowrap;white-space:nowrap}
+.linear.cad-page .lca-settings input[type=checkbox]{width:16px;min-height:16px;accent-color:var(--accent)}
+.linear.cad-page .modal button{min-height:32px}
+.linear.cad-page .lca-print{display:none}
+@media(max-width:1410px){
+  .linear.cad-page .cad-group{padding-inline:3px}
+  .linear.cad-page .cad-commands{gap:1px}
+  .linear.cad-page .cad-btn{padding-inline:2px!important}
+  .linear.cad-page .cad-pair+.cad-pair{margin-left:4px}
+  .linear.cad-page .cad-pair label{gap:3px}
+  .linear.cad-page .cad-ribbon .cad-arrow{margin-left:2px}
+}
+@media(max-width:1300px){
+  .linear.cad-page .cad-status .lca-coord{display:none}
+  .linear.cad-page .cad-status>span:nth-child(7){margin-left:auto}
+  .linear.cad-page .cad-tabs button:nth-child(-n+2){display:none}
+  .linear.cad-page .lca-item .lca-name .lca-field{font-size:11.5px}
+  .linear.cad-page .lca-foot{font-size:11px;padding-inline:4px}
+  .linear.cad-page .cad-pair select{width:103px!important}
+}
+@media print {
+  .app:has(>.linear.cad-page:not([hidden])),.app>.linear.cad-page:not([hidden]){display:block;height:auto;min-height:0;overflow:visible}
+  .linear.cad-page>.cad-ribbon,.linear.cad-page>.cad-body,.linear.cad-page>.cad-status,.linear.cad-page>.modal{display:none!important}
+  .linear.cad-page>.lca-print{display:block;print-color-adjust:exact;color:var(--ink)}
+  .linear.cad-page .lca-print .lc-segment{color:#fff}
+  .linear.cad-page .lca-print>p{margin-top:7px}
+}

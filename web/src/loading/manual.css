@@ -1,0 +1,80 @@
+/* Axis buttons are shared by the drawing surface and cargo controls. */
+#poseBar:not([hidden]){
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 14px;
+  padding:6px 7px;flex:none;background:#f8fafd;border-bottom:1px solid #cad7e7;font-size:13px;color:#264b78
+}
+#poseBar .pose-steps{width:min(100%,330px)}
+#poseBar strong{font-weight:600}
+.pose-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(37px,.75fr);gap:4px;min-width:0}
+.pose-steps button,.loading .pose-steps button{
+  display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:30px;line-height:1.2;
+  font:500 12px/1.2 "Segoe UI","Microsoft YaHei",sans-serif;white-space:nowrap;
+  background:linear-gradient(#fff,#eff4fa);color:#234567;border:1px solid #b5c6d9;border-radius:2px;padding:4px 2px;cursor:pointer
+}
+.pose-steps [data-axis=X]{--axis-color:#bc372f}
+.pose-steps [data-axis=Y]{--axis-color:#0d744b}
+.pose-steps [data-axis=Z]{--axis-color:#115fbf}
+.pose-steps button b{color:var(--axis-color);font-size:14px;font-weight:700}
+.pose-steps button:hover:not(:disabled),.loading .pose-steps button:hover:not(:disabled){color:#124578;background:#e2effe;border-color:#6aa2db}
+.pose-steps button:active:not(:disabled),.loading .pose-steps button:active:not(:disabled){background:#c3e0ff;border-color:#487fbb}
+.pose-steps button:disabled,.loading .pose-steps button:disabled{opacity:.55;cursor:default}
+.pose-steps button:focus-visible,.loading .pose-steps button:focus-visible{outline:2px solid #236dc2;outline-offset:-2px}
+#poseBar .pose-steps button,.pose-batch .pose-steps button{min-height:31px;gap:7px;font-size:13px}
+.pose-readout{display:flex;align-items:center;width:100%;justify-content:space-between;gap:3px 9px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.pose-readout span{word-spacing:1px}
+.pose-readout b{color:#135ba9}
+:host(.dark) #poseBar:not([hidden]){background:#172d42;color:#dbeafb;border-color:#405771}
+.loading .pose-tools{margin-top:9px;border-top:1px solid var(--border);padding-top:7px;min-width:0}
+.pose-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;margin:0 0 6px;color:var(--ink)}
+.pose-heading strong{font-weight:600}
+.pose-heading span{font-size:11px;color:var(--accent)}
+.pose-state{display:flex;align-items:center;flex-direction:column;margin-top:6px;font-variant-numeric:tabular-nums;gap:1px;font-size:12px;color:var(--ink);line-height:1.6}
+.pose-state strong{font-weight:600;text-align:center}
+.pose-state>span:first-child{word-spacing:5px;color:var(--muted)}
+.pose-state .pose-warning{color:var(--error);text-align:left;font-size:12px}
+.pose-state .pose-warning:before{content:'⚠ ';font-family:"Segoe UI Symbol",sans-serif}
+.pose-stage{background:#fff;flex:1;min-height:0;display:flex;flex-direction:column;position:relative;overflow:hidden;color:#284969}
+.pose-stage .pose-title{display:flex;align-items:center;gap:14px;padding:13px 17px 0;min-width:0;font-size:13px}
+.pose-title span{background:#e5f1ff;border:1px solid #accbea;color:#194e8a;white-space:nowrap;padding:4px 10px}
+.pose-title b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.pose-view{background:white;display:flex;justify-content:center;align-items:center;min-height:0;overflow:hidden;cursor:grab;touch-action:none}
+.pose-view:active{cursor:grabbing}
+.pose-stage .pose-view{flex:1}
+.pose-view>svg{display:block;max-height:100%;height:100%;width:100%}
+.pose-tools>.pose-view{height:155px;max-width:100%;margin-bottom:7px;border:1px solid var(--border)}
+.pose-description{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;padding:5px 9px 18px;color:#526c88;text-align:center}
+.pose-description strong{color:#234e7d;font-weight:600;font-size:14px}
+.pose-empty{text-align:center;padding:12px;flex:1;align-content:center}
+.pose-report{display:block;color:inherit;font-size:.92em}
+.app dialog.cad-dialog[data-kind=rotate]:has(.pose-batch){width:646px}
+.app .cad-dialog[data-kind=rotate]:has(.pose-batch) .cad-dialog-body .load-options{
+  grid-template-columns:repeat(3,minmax(0,1fr));gap:7px
+}
+.app .cad-dialog[data-kind=rotate] .pose-batch .pose-steps button{
+  padding:4px 2px;white-space:nowrap;overflow-wrap:normal;gap:5px
+}
+.app .cad-dialog[data-kind=rotate] .pose-steps [data-axis=X]{--axis-color:light-dark(#bc372f,#ff9d93)}
+.app .cad-dialog[data-kind=rotate] .pose-steps [data-axis=Y]{--axis-color:light-dark(#0d744b,#8be1b9)}
+.app .cad-dialog[data-kind=rotate] .pose-steps [data-axis=Z]{--axis-color:light-dark(#115fbf,#94c8ff)}
+.pose-batch{margin-top:3px;padding:15px 0 2px;border-top:1px solid var(--border)}
+.pose-batch-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);align-items:center;gap:15px}
+.pose-batch-body>div{min-width:0}
+.pose-batch .pose-heading strong{font-size:13px}
+.pose-batch .pose-heading span{font-size:12px}
+.pose-batch .pose-state{font-size:13px}
+.pose-batch-body .pose-view{height:100%;min-height:160px;border:1px solid var(--border)}
+.pose-batch-body .pose-tools{border:none;padding:0;margin-top:0}
+.pose-batch-body small{display:block;margin:6px 0 9px;color:var(--muted);overflow-wrap:anywhere;line-height:1.55;font-size:12px}
+.loading .pose-batch-body .pose-apply{justify-content:center;width:100%;min-height:31px;font-size:13px}
+@media(max-width:610px){
+  .pose-batch-body{grid-template-columns:minmax(0,1fr)}
+  .pose-steps button,.loading .pose-steps button{min-height:35px;font-size:13px}
+  #poseBar:not([hidden]){gap:6px;padding:5px}
+  #poseBar .pose-steps button{min-height:32px}
+  .pose-readout{justify-content:center}
+  .app .cad-dialog[data-kind=rotate]:has(.pose-batch) .cad-dialog-body .load-options button{padding-inline:1px}
+}
+@media(max-height:735px){
+  .pose-description{padding-bottom:9px}
+  .pose-title{padding-top:6px}
+}

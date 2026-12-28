@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>开源许可与组件说明 | Nest Studio</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{font:16px/1.75 "Segoe UI","Microsoft YaHei",sans-serif;color:#183758;background:#edf2f7}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}nav{background:#285694;color:white}
+nav>div,main{width:min(960px,100%);margin:auto}nav>div{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;gap:12px}
+nav b{display:flex;align-items:center;gap:10px;font-size:18px}nav a{color:white;font-size:14px}
+main{background:white;border-inline:1px solid #c6d1df;padding:clamp(18px,4vw,44px);min-height:calc(100vh - 49px)}
+h1{font-size:clamp(23px,4vw,30px);line-height:1.3;margin-bottom:12px}
+p{max-width:54em}a{color:#164e90;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}a:focus-visible{outline:2px solid #ed9824;outline-offset:5px}
+h2{font-size:18px;border-bottom:1px solid #ced9e5;padding:0 0 5px;margin:28px 0 12px}
+ul{padding-left:20px;margin:9px 0}li+li{margin-top:6px}li{padding-left:4px;overflow-wrap:anywhere}
+small{display:block;margin-top:32px;color:#526783;font-size:14px}
+</style>
+</head>
+<body>
+<nav><div><b><img src="../favicon.svg" width="24" height="24" alt="">Nest Studio</b><a href="../">打开工作台</a></div></nav>
+<main>
+<h1>开源许可与组件说明</h1>
+<p>工作台在浏览器中计算一维下料、二维排样和三维装载方案。导入、几何校验和报表转换均在当前设备上完成。第一次使用某些功能时，浏览器会从本站加载对应的程序文件。</p>
+<h2>编辑器与二维排样</h2>
+<ul>
+<li>二维编辑器基于 Jeroen Gardeyn 的 <a href="https://github.com/JeroenGar/sparrow-studio/tree/c0bb9e8671defc5c25a02feb91789601a08f2e75/web">Sparrow Studio</a> 开发，保留<a href="editor-MIT.txt">原作 MIT 许可</a>。本版本增加中文 CAD 工作台、绘图功能、多算法对比和报表输出。</li>
+<li><a href="https://github.com/JeroenGar/sparrow/tree/7f0e10f946f70a86138d3938548a13ee46464f39">Sparrow</a> 按浏览器能力选择单线程或多线程版本。查看 <a href="sparrow-MIT.txt">MIT 许可</a>、<a href="../examples/NOTICE.txt">示例数据来源</a>、<a href="MPL-2.0.txt">MPL 2.0</a> 和 <a href="jagua-rs-0.8.3-source.zip" download>jagua-rs 0.8.3 源码</a>。</li>
+<li>SVGnest 与 deepnest-next 的放置算法在独立线程中运行。<a href="svgdeep.zip" download>下载源码与许可</a>，其中包括 Clipper 和 JSBN 声明。</li>
+<li>2D-Irregular-Packing-Algorithm 采用 Sean Yang 和 Prinway 的左下填充与临界多边形方法，已适配浏览器。查看<a href="irregular-MIT.txt">MIT 许可</a>及<a href="irregular-source.zip" download>适配源码</a>。</li>
+<li>libnest2d 使用 NFP 和 FirstFit，通过独立的 WebAssembly 模块运行。详细信息见 <a href="libnest2d-LGPL.txt">LGPL 3.0</a> 和 <a href="libnest2d-source.zip" download>可替换模块的完整源码、依赖许可与构建说明</a>。</li>
+</ul>
+<h2>装载与求解</h2>
+<p>二维排样以及三维装载的 Box 和 BoxStacks 模型使用 <a href="https://github.com/fontanf/packingsolver">PackingSolver</a>。浏览器版本来自 <a href="https://github.com/accopo/cutting-lab/tree/5d290641b0270e255afb4d5d95ced61be5cef03f/static/vendor/packingsolver">Cutting Lab</a>。可查看 <a href="packingsolver-MIT.txt">MIT 许可</a>及<a href="packing-licenses.zip" download>依赖与许可清单</a>。其余装载策略由工作台在浏览器内计算。</p>
+<h2>图纸与报表</h2>
+<p>DXF 使用 @tarikjabiri/dxf。DWG 通过 ACadSharp 3.8.67 和 .NET 在独立线程中生成，并回读校验。查看 <a href="cad-MIT.txt">CAD 组件许可与修改说明</a>、<a href="dotnet-LICENSE.txt">.NET 许可</a>和 <a href="dotnet-NOTICES.txt">.NET 第三方声明</a>。</p>
+<h2>其他依赖</h2>
+<ul>
+<li><a href="../THIRD_PARTY_NOTICES.txt">浏览器与 Rust 依赖清单</a>、<a href="../ADDITIONAL_NOTICES.txt">补充声明</a></li>
+<li>Rust 标准库许可文件包括 <a href="../RUST-LIBRARY-stable.html">Stable</a> 与 <a href="../RUST-LIBRARY-nightly-2026-08-30.html">Nightly</a>。</li>
+</ul>
+<small>浏览器中保存的项目只在当前设备、浏览器配置和站点下可用。清除网站数据或更换网址前，请先在「文件」菜单导出项目备份。</small>
+</main></body></html>
